@@ -12,3 +12,5 @@ capture.output(sessionInfo(),
 message("Proceso de reproduccion finalizado")
 
 source("scripts/10_analisis_no_lineal.R")
+
+ source("scripts/11_graficos_no_lineales.R") 

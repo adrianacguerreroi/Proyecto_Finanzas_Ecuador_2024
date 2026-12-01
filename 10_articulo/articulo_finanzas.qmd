@@ -115,11 +115,13 @@ En conjunto, estas investigaciones muestran que la relación entre endeudamiento
 
 ## Vacío de investigación y contribución
 
-Los antecedentes revisados muestran que el endeudamiento y la rentabilidad empresarial han sido estudiados desde diferentes perspectivas. En Ecuador, @zambrano_rentabilidad_2021 centra su análisis en las microempresas, mientras que @larrea_estructura_2026 aborda el sector manufacturero. Estos estudios permiten comprender la relación financiera en poblaciones empresariales específicas.
+En Ecuador, @zambrano_rentabilidad_2021 analiza las microempresas, mientras que @larrea_estructura_2026 estudia la estructura financiera del sector manufacturero. Por su parte, @espinoza_financiamiento_2024 examina el financiamiento y la rentabilidad de las pymes que cotizan en el mercado bursátil ecuatoriano. Estos antecedentes evidencian la importancia de estudiar la relación financiera en diferentes contextos empresariales.
 
-A partir de estos antecedentes, se identifica la necesidad de ampliar la evidencia sobre las brechas de rentabilidad entre empresas de diferente tamaño y examinar si la relación con el endeudamiento presenta comportamientos no lineales dentro de un contexto multisectorial.
+En el ámbito internacional, @attia_threshold_2023 incorpora modelos dinámicos de umbrales para analizar el papel del tamaño empresarial en la relación entre estructura de capital y desempeño. Asimismo, @khemiri_threshold_2020 aborda esta relación mediante modelos de transición suave con datos de panel.
 
-El aporte de esta investigación consiste en integrar la comparación de grupos empresariales, las pruebas no paramétricas y los modelos cuadráticos con interacciones por tamaño, utilizando una muestra econométrica de 145.033 empresas ecuatorianas. Esta combinación permite explorar diferencias que pueden permanecer ocultas en los modelos agregados.
+A partir de estos antecedentes, la brecha de investigación se plantea en la necesidad de ampliar la evidencia empírica sobre la relación no lineal entre endeudamiento y rentabilidad en el contexto empresarial ecuatoriano, considerando simultáneamente las diferencias de tamaño y la diversidad sectorial.
+
+La contribución de esta investigación consiste en integrar modelos cuadráticos, interacciones por tamaño empresarial y pruebas no paramétricas en una muestra transversal de 145.033 empresas ecuatorianas. Este enfoque permite identificar brechas de rentabilidad y examinar diferencias en la relación con el endeudamiento que podrían permanecer ocultas en las estimaciones agregadas.
 
 La pregunta de investigación es: ¿Cómo se relaciona el endeudamiento con la rentabilidad empresarial y qué diferencias presenta esta relación según el tamaño de las empresas ecuatorianas?
 
@@ -643,6 +645,11 @@ Las empresas de menor tamaño relativo presentan una rentabilidad mediana de 0,0
 
 La prueba de Kruskal-Wallis presenta un estadístico de 11.762 y un valor p inferior a 0,001. Las comparaciones de Wilcoxon también identifican diferencias significativas entre todos los pares de grupos.
 
+
+![Brechas de rentabilidad según tamaño empresarial](../07_graficos/reproducidos/brechas_rentabilidad.png){#fig-brechas width=90%}
+
+La figura evidencia una brecha descriptiva de rentabilidad entre los grupos de menor y mayor tamaño relativo.
+
 ## Resultados del modelo no lineal
 
 ```{r}
@@ -670,6 +677,13 @@ knitr::kable(th[grep("endeudamiento|grupo",th[[1]]),],digits=6)
 Las interacciones entre el endeudamiento y los grupos de tamaño empresarial son estadísticamente significativas. Estos resultados evidencian que la relación estimada entre endeudamiento y rentabilidad no es homogénea entre los grupos analizados.
 
 Los resultados representan asociaciones estadísticas y no efectos causales. La interpretación debe considerar el denominador común de los indicadores y la sensibilidad a los valores extremos.
+
+
+![Relación no lineal entre endeudamiento y rentabilidad por tamaño empresarial](../07_graficos/reproducidos/curvas_no_lineales.png){#fig-curvas width=95%}
+
+Las curvas representan las predicciones del modelo con interacciones por tamaño empresarial. Para cada grupo se mantiene el tamaño en su mediana y se utiliza un sector de referencia común. El endeudamiento se limita al percentil 95 de cada grupo.
+
+Las diferencias entre las curvas permiten visualizar la heterogeneidad de las asociaciones estimadas, sin establecer relaciones causales.
 
 # Discusión
 

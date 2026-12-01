@@ -1,4 +1,4 @@
-# ¿Crecer o quebrar? El papel del endeudamiento en la rentabilidad de las empresas ecuatorianas
+# Endeudamiento y rentabilidad empresarial en Ecuador: evidencia empírica para el año 2024
 
 ## Autores
 José Ordóñez, Lisbeth Jiménez y Adriana Guerrero.

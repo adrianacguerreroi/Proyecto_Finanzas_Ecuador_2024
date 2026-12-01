@@ -2444,6 +2444,8 @@ window.Quarto = {
 <p>La relación entre el endeudamiento y el desempeño empresarial puede analizarse a partir de la teoría de la estructura de capital. Modigliani y Miller <span class="citation" data-cites="modigliani_cost_1958">(<a href="#ref-modigliani_cost_1958" role="doc-biblioref">1958</a>)</span> plantearon que, bajo condiciones ideales de mercado, el valor de una empresa no depende de la combinación de deuda y capital propio utilizada para financiar sus actividades. Este planteamiento constituye un punto de partida para comprender por qué las decisiones de financiamiento adquieren importancia cuando existen impuestos, costos financieros y otras imperfecciones del mercado.</p>
 <p>La teoría del equilibrio o Trade-off constituye otro enfoque para comprender las decisiones de financiamiento empresarial. Myers <span class="citation" data-cites="myers_capital_1984">(<a href="#ref-myers_capital_1984" role="doc-biblioref">1984</a>)</span> explica que las empresas pueden buscar un nivel de endeudamiento que permita aprovechar los beneficios tributarios de la deuda, considerando al mismo tiempo los costos asociados a posibles dificultades financieras. Desde esta perspectiva, el endeudamiento puede representar una alternativa para financiar las actividades empresariales, pero su utilización excesiva también puede incrementar los riesgos y afectar el desempeño económico. Este planteamiento resulta relevante para analizar la relación entre endeudamiento y rentabilidad en las empresas ecuatorianas durante 2024.</p>
 <p>La teoría de la jerarquía financiera, conocida como Pecking Order, ofrece otra explicación sobre las decisiones de financiamiento. Myers y Majluf <span class="citation" data-cites="myers_corporate_1984">(<a href="#ref-myers_corporate_1984" role="doc-biblioref">1984</a>)</span> analizan cómo las diferencias de información entre los administradores y los inversionistas pueden influir en la elección de las fuentes de financiamiento. Desde este enfoque, las empresas tienden a preferir los recursos generados internamente, seguidos del endeudamiento y, finalmente, de la emisión de acciones. Esta teoría permite comprender que las decisiones de recurrir a deuda no dependen únicamente de sus costos, sino también de la disponibilidad de recursos propios y de las condiciones de financiamiento. Por ello, constituye una base teórica para estudiar las diferencias de endeudamiento entre las empresas ecuatorianas durante 2024.</p>
+<p>Desde la perspectiva del Trade-off, los beneficios y costos asociados al endeudamiento pueden variar conforme aumenta el nivel de obligaciones financieras. Este planteamiento proporciona una motivación teórica para evaluar relaciones no lineales, aunque no implica necesariamente la existencia de un nivel óptimo de endeudamiento en la muestra analizada.</p>
+<p>Por su parte, la teoría de la jerarquía financiera permite considerar que las diferencias en la disponibilidad de recursos internos y las condiciones de acceso al financiamiento pueden relacionarse con el tamaño empresarial. En conjunto, estos enfoques justifican examinar si la relación entre endeudamiento y rentabilidad presenta diferencias entre grupos empresariales.</p>
 </section>
 <section id="evidencia-empírica" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="evidencia-empírica"><span class="header-section-number">2.2</span> Evidencia empírica</h2>
@@ -2688,10 +2690,26 @@ ROA_i = \beta_0 + \beta_1 END_i + \beta_2 TAM_i + \sum_{s=1}^{S-1} \gamma_s SECT
 </section>
 <section id="especificación-no-lineal-y-heterogeneidad-empresarial" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="especificación-no-lineal-y-heterogeneidad-empresarial"><span class="header-section-number">4.7</span> Especificación no lineal y heterogeneidad empresarial</h2>
-<p>Para evaluar la no linealidad se incorpora el término cuadrático del endeudamiento al modelo original:</p>
-<p><span class="math display">\[ROA_i=\beta_0+\beta_1 END_i+\beta_2 END_i^2+\beta_3 TAM_i+\sum_j\delta_j D_{ij}+\varepsilon_i\]</span></p>
-<p>Adicionalmente, se estiman interacciones entre los términos lineal y cuadrático del endeudamiento y los grupos de tamaño empresarial. Las estimaciones utilizan errores estándar robustos HC1.</p>
-<p>Las diferencias entre las distribuciones de rentabilidad se evalúan mediante la prueba de Kruskal-Wallis y comparaciones de Wilcoxon con ajuste de Holm.</p>
+<p>Para evaluar si la relación entre el endeudamiento y la rentabilidad presenta una pendiente variable, se incorpora el término cuadrático del endeudamiento al modelo econométrico:</p>
+<p><span class="math display">\[
+ROA_i=\beta_0+\beta_1 END_i+\beta_2 END_i^2+\beta_3 TAM_i+\sum_s\delta_s D_{is}+\varepsilon_i
+\]</span></p>
+<p>El término cuadrático permite identificar comportamientos no lineales. La pendiente de la relación estimada se expresa mediante:</p>
+<p><span class="math display">\[
+\frac{\partial ROA_i}{\partial END_i}=\beta_1+2\beta_2 END_i
+\]</span></p>
+<p>Para examinar la heterogeneidad empresarial se incorpora un modelo con interacciones entre el endeudamiento, su término cuadrático y los grupos de tamaño relativo:</p>
+<p><span class="math display">\[
+\begin{aligned}
+ROA_i={}&amp;\beta_0+\beta_1 END_i+\beta_2 END_i^2+\beta_3 TAM_i\\
+&amp;+\sum_s\delta_s D_{is}+\sum_g\alpha_g G_{ig}\\
+&amp;+\sum_g\theta_g END_i G_{ig}\\
+&amp;+\sum_g\lambda_g END_i^2 G_{ig}+\varepsilon_i
+\end{aligned}
+\]</span></p>
+<p>Donde ROA y END corresponden a los indicadores winsorizados, TAM representa el logaritmo natural de los activos totales y D identifica los controles sectoriales. G representa los grupos de tamaño intermedio y mayor, tomando como referencia el grupo de menor tamaño relativo.</p>
+<p>Los parámetros de interacción permiten examinar si la pendiente y la curvatura de la relación estimada difieren entre los grupos empresariales.</p>
+<p>Las estimaciones utilizan errores estándar robustos HC1. Las diferencias entre las distribuciones de rentabilidad se evalúan mediante la prueba de Kruskal-Wallis y comparaciones de Wilcoxon con ajuste de Holm.</p>
 </section>
 <section id="tratamiento-de-valores-extremos" class="level2" data-number="4.8">
 <h2 data-number="4.8" class="anchored" data-anchor-id="tratamiento-de-valores-extremos"><span class="header-section-number">4.8</span> Tratamiento de valores extremos</h2>
@@ -3585,43 +3603,50 @@ Tabla 18: Estimación del modelo cuadrático con errores robustos HC1
 <div aria-describedby="tbl-no-lineal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 16%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 10%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">X</th>
-<th style="text-align: right;">Estimate</th>
-<th style="text-align: right;">Std..Error</th>
-<th style="text-align: right;">t.value</th>
-<th style="text-align: right;">Pr…t..</th>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Coeficiente</th>
+<th style="text-align: left;">Error robusto</th>
+<th style="text-align: left;">Estadístico t</th>
+<th style="text-align: left;">Valor p</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: right;">-36.459852</td>
-<td style="text-align: right;">5.763085</td>
-<td style="text-align: right;">-6.326448</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Constante</td>
+<td style="text-align: left;">-36.459852</td>
+<td style="text-align: left;">5.763085</td>
+<td style="text-align: left;">-6.326</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">endeudamiento_w</td>
-<td style="text-align: right;">-0.405885</td>
-<td style="text-align: right;">0.009169</td>
-<td style="text-align: right;">-44.266526</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Endeudamiento</td>
+<td style="text-align: left;">-0.405885</td>
+<td style="text-align: left;">0.009169</td>
+<td style="text-align: left;">-44.267</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">I(endeudamiento_w^2)</td>
-<td style="text-align: right;">0.000098</td>
-<td style="text-align: right;">0.000008</td>
-<td style="text-align: right;">11.695314</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Endeudamiento al cuadrado</td>
+<td style="text-align: left;">0.000098</td>
+<td style="text-align: left;">0.000008</td>
+<td style="text-align: left;">11.695</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">tamano</td>
-<td style="text-align: right;">4.935754</td>
-<td style="text-align: right;">0.092943</td>
-<td style="text-align: right;">53.104904</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Tamaño empresarial</td>
+<td style="text-align: left;">4.935754</td>
+<td style="text-align: left;">0.092943</td>
+<td style="text-align: left;">53.105</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 </tbody>
 </table>
@@ -3645,87 +3670,77 @@ Tabla 19: Coeficientes e interacciones por tamaño empresarial
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 3%">
-<col style="width: 43%">
-<col style="width: 13%">
-<col style="width: 13%">
-<col style="width: 13%">
-<col style="width: 11%">
+<col style="width: 41%">
+<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 9%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">X</th>
-<th style="text-align: right;">Estimate</th>
-<th style="text-align: right;">Std..Error</th>
-<th style="text-align: right;">t.value</th>
-<th style="text-align: right;">Pr…t..</th>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Coeficiente</th>
+<th style="text-align: left;">Error robusto</th>
+<th style="text-align: left;">Estadístico t</th>
+<th style="text-align: left;">Valor p</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">endeudamiento_w</td>
-<td style="text-align: right;">-0.635840</td>
-<td style="text-align: right;">0.018102</td>
-<td style="text-align: right;">-35.124526</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Endeudamiento</td>
+<td style="text-align: left;">-0.635840</td>
+<td style="text-align: left;">0.018102</td>
+<td style="text-align: left;">-35.125</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">3</td>
-<td style="text-align: left;">I(endeudamiento_w^2)</td>
-<td style="text-align: right;">0.000262</td>
-<td style="text-align: right;">0.000015</td>
-<td style="text-align: right;">18.056047</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Endeudamiento al cuadrado</td>
+<td style="text-align: left;">0.000262</td>
+<td style="text-align: left;">0.000015</td>
+<td style="text-align: left;">18.056</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">grupoMediano</td>
-<td style="text-align: right;">5.933572</td>
-<td style="text-align: right;">0.840320</td>
-<td style="text-align: right;">7.061091</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Grupo intermedio</td>
+<td style="text-align: left;">5.933572</td>
+<td style="text-align: left;">0.840320</td>
+<td style="text-align: left;">7.061</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">5</td>
-<td style="text-align: left;">grupoMayor</td>
-<td style="text-align: right;">-13.556117</td>
-<td style="text-align: right;">1.430704</td>
-<td style="text-align: right;">-9.475137</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Grupo mayor</td>
+<td style="text-align: left;">-13.556117</td>
+<td style="text-align: left;">1.430704</td>
+<td style="text-align: left;">-9.475</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">27</td>
-<td style="text-align: left;">endeudamiento_w:grupoMediano</td>
-<td style="text-align: right;">0.308241</td>
-<td style="text-align: right;">0.021402</td>
-<td style="text-align: right;">14.402232</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Endeudamiento × Grupo intermedio</td>
+<td style="text-align: left;">0.308241</td>
+<td style="text-align: left;">0.021402</td>
+<td style="text-align: left;">14.402</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">28</td>
-<td style="text-align: left;">endeudamiento_w:grupoMayor</td>
-<td style="text-align: right;">0.491167</td>
-<td style="text-align: right;">0.021670</td>
-<td style="text-align: right;">22.665740</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Endeudamiento × Grupo mayor</td>
+<td style="text-align: left;">0.491167</td>
+<td style="text-align: left;">0.021670</td>
+<td style="text-align: left;">22.666</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">29</td>
-<td style="text-align: left;">I(endeudamiento_w^2):grupoMediano</td>
-<td style="text-align: right;">-0.000187</td>
-<td style="text-align: right;">0.000021</td>
-<td style="text-align: right;">-9.087944</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Endeudamiento² × Grupo intermedio</td>
+<td style="text-align: left;">-0.000187</td>
+<td style="text-align: left;">0.000021</td>
+<td style="text-align: left;">-9.088</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">30</td>
-<td style="text-align: left;">I(endeudamiento_w^2):grupoMayor</td>
-<td style="text-align: right;">-0.000349</td>
-<td style="text-align: right;">0.000048</td>
-<td style="text-align: right;">-7.289222</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">Endeudamiento² × Grupo mayor</td>
+<td style="text-align: left;">-0.000349</td>
+<td style="text-align: left;">0.000048</td>
+<td style="text-align: left;">-7.289</td>
+<td style="text-align: left;">&lt;0,001</td>
 </tr>
 </tbody>
 </table>
@@ -3764,6 +3779,10 @@ Figura 4: Relación no lineal entre endeudamiento y rentabilidad por tamaño em
 <p>Finalmente, la investigación utiliza información correspondiente a un solo año, por lo que no permite establecer relaciones causales. También es posible que las empresas con baja rentabilidad recurran a mayores niveles de financiamiento externo. En consecuencia, futuras investigaciones podrían incorporar información de varios períodos, indicadores financieros alternativos y métodos que permitan examinar con mayor profundidad la dirección de esta relación.</p>
 <p>Los resultados adicionales muestran que la relación entre endeudamiento y rentabilidad presenta diferencias según el tamaño empresarial. La significancia del término cuadrático indica que la pendiente de esta relación no permanece constante. Sin embargo, el punto de giro estimado se encuentra fuera del rango observado, por lo que no existe evidencia suficiente para identificar un nivel óptimo de endeudamiento.</p>
 <p>La comparación entre grupos permite reconocer brechas descriptivas de rentabilidad que no se observan directamente en el modelo agregado. Esta evidencia complementa los antecedentes revisados y resalta la importancia de considerar la heterogeneidad empresarial en el análisis financiero.</p>
+<p>El análisis de heterogeneidad se relaciona con los enfoques utilizados por <span class="citation" data-cites="attia_threshold_2023">Attia et al. (<a href="#ref-attia_threshold_2023" role="doc-biblioref">2023</a>)</span> y <span class="citation" data-cites="khemiri_threshold_2020">Khémiri &amp; Noubbigh (<a href="#ref-khemiri_threshold_2020" role="doc-biblioref">2020</a>)</span>, quienes incorporan el tamaño empresarial en el estudio de la relación entre endeudamiento y desempeño mediante modelos no lineales con datos de panel. A diferencia de estos antecedentes, la presente investigación utiliza información transversal de empresas ecuatorianas y especificaciones cuadráticas con interacciones por tamaño relativo.</p>
+<p>En el contexto nacional, el estudio amplía el ámbito empresarial considerado por <span class="citation" data-cites="espinoza_financiamiento_2024">Espinoza Rosero et al. (<a href="#ref-espinoza_financiamiento_2024" role="doc-biblioref">2024</a>)</span>, al incorporar empresas de diferentes tamaños y actividades económicas, más allá de las pymes que participan en el mercado bursátil.</p>
+<p>La principal contribución empírica consiste en identificar una brecha descriptiva de rentabilidad de 1,13 puntos porcentuales entre los grupos de menor y mayor tamaño relativo, junto con diferencias estadísticamente significativas en la relación estimada entre endeudamiento y rentabilidad. Estos hallazgos respaldan la importancia de considerar la heterogeneidad empresarial, sin atribuir efectos causales al endeudamiento.</p>
+<p>Las pruebas de robustez desarrolladas corresponden principalmente al modelo lineal de referencia. Por tanto, futuras investigaciones deberán profundizar en la sensibilidad de las especificaciones cuadráticas y de las interacciones por tamaño empresarial.</p>
 </section>
 <section id="conclusiones" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Conclusiones</h1>

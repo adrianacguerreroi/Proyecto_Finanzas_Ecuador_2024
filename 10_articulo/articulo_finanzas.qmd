@@ -76,6 +76,11 @@ La teoría del equilibrio o Trade-off constituye otro enfoque para comprender la
 
 La teoría de la jerarquía financiera, conocida como Pecking Order, ofrece otra explicación sobre las decisiones de financiamiento. Myers y Majluf [-@myers_corporate_1984] analizan cómo las diferencias de información entre los administradores y los inversionistas pueden influir en la elección de las fuentes de financiamiento. Desde este enfoque, las empresas tienden a preferir los recursos generados internamente, seguidos del endeudamiento y, finalmente, de la emisión de acciones. Esta teoría permite comprender que las decisiones de recurrir a deuda no dependen únicamente de sus costos, sino también de la disponibilidad de recursos propios y de las condiciones de financiamiento. Por ello, constituye una base teórica para estudiar las diferencias de endeudamiento entre las empresas ecuatorianas durante 2024.
 
+
+Desde la perspectiva del Trade-off, los beneficios y costos asociados al endeudamiento pueden variar conforme aumenta el nivel de obligaciones financieras. Este planteamiento proporciona una motivación teórica para evaluar relaciones no lineales, aunque no implica necesariamente la existencia de un nivel óptimo de endeudamiento en la muestra analizada.
+
+Por su parte, la teoría de la jerarquía financiera permite considerar que las diferencias en la disponibilidad de recursos internos y las condiciones de acceso al financiamiento pueden relacionarse con el tamaño empresarial. En conjunto, estos enfoques justifican examinar si la relación entre endeudamiento y rentabilidad presenta diferencias entre grupos empresariales.
+
 ## Evidencia empírica
 
 La evidencia empírica sobre endeudamiento y rentabilidad muestra que esta relación puede variar según la composición de la deuda y las características de las empresas. Abor [-@abor_effect_2005] analizó empresas cotizadas en Ghana y encontró una relación positiva entre la deuda de corto plazo y la rentabilidad, mientras que la deuda de largo plazo presentó una relación negativa. Estos resultados sugieren que no basta con considerar el nivel total de endeudamiento, sino que también resulta importante examinar cómo se estructura el financiamiento. Para el caso ecuatoriano, este antecedente permite contextualizar el análisis de la relación entre el endeudamiento total y la rentabilidad empresarial en 2024, aunque nuestro estudio no distingue entre deuda de corto y largo plazo.
@@ -254,13 +259,34 @@ Para reducir la influencia de valores extremos se utilizaron versiones winsoriza
 
 ## Especificación no lineal y heterogeneidad empresarial
 
-Para evaluar la no linealidad se incorpora el término cuadrático del endeudamiento al modelo original:
+Para evaluar si la relación entre el endeudamiento y la rentabilidad presenta una pendiente variable, se incorpora el término cuadrático del endeudamiento al modelo econométrico:
 
-$$ROA_i=\beta_0+\beta_1 END_i+\beta_2 END_i^2+\beta_3 TAM_i+\sum_j\delta_j D_{ij}+\varepsilon_i$$
+$$
+ROA_i=\beta_0+\beta_1 END_i+\beta_2 END_i^2+\beta_3 TAM_i+\sum_s\delta_s D_{is}+\varepsilon_i
+$$
 
-Adicionalmente, se estiman interacciones entre los términos lineal y cuadrático del endeudamiento y los grupos de tamaño empresarial. Las estimaciones utilizan errores estándar robustos HC1.
+El término cuadrático permite identificar comportamientos no lineales. La pendiente de la relación estimada se expresa mediante:
 
-Las diferencias entre las distribuciones de rentabilidad se evalúan mediante la prueba de Kruskal-Wallis y comparaciones de Wilcoxon con ajuste de Holm.
+$$
+\frac{\partial ROA_i}{\partial END_i}=\beta_1+2\beta_2 END_i
+$$
+
+Para examinar la heterogeneidad empresarial se incorpora un modelo con interacciones entre el endeudamiento, su término cuadrático y los grupos de tamaño relativo:
+
+$$
+\begin{aligned}
+ROA_i={}&\beta_0+\beta_1 END_i+\beta_2 END_i^2+\beta_3 TAM_i\\
+&+\sum_s\delta_s D_{is}+\sum_g\alpha_g G_{ig}\\
+&+\sum_g\theta_g END_i G_{ig}\\
+&+\sum_g\lambda_g END_i^2 G_{ig}+\varepsilon_i
+\end{aligned}
+$$
+
+Donde ROA y END corresponden a los indicadores winsorizados, TAM representa el logaritmo natural de los activos totales y D identifica los controles sectoriales. G representa los grupos de tamaño intermedio y mayor, tomando como referencia el grupo de menor tamaño relativo.
+
+Los parámetros de interacción permiten examinar si la pendiente y la curvatura de la relación estimada difieren entre los grupos empresariales.
+
+Las estimaciones utilizan errores estándar robustos HC1. Las diferencias entre las distribuciones de rentabilidad se evalúan mediante la prueba de Kruskal-Wallis y comparaciones de Wilcoxon con ajuste de Holm.
 
 ## Tratamiento de valores extremos
 
@@ -656,8 +682,26 @@ La figura evidencia una brecha descriptiva de rentabilidad entre los grupos de m
 #| echo: false
 #| label: tbl-no-lineal
 #| tbl-cap: 'Estimación del modelo cuadrático con errores robustos HC1'
+formatear_tabla <-
+function (datos) 
+{
+    nombres <- c(`(Intercept)` = "Constante", endeudamiento_w = "Endeudamiento", 
+        `I(endeudamiento_w^2)` = "Endeudamiento al cuadrado", 
+        tamano = "Tamaño empresarial", grupoMediano = "Grupo intermedio", 
+        grupoMayor = "Grupo mayor", `endeudamiento_w:grupoMediano` = "Endeudamiento × Grupo intermedio", 
+        `endeudamiento_w:grupoMayor` = "Endeudamiento × Grupo mayor", 
+        `I(endeudamiento_w^2):grupoMediano` = "Endeudamiento² × Grupo intermedio", 
+        `I(endeudamiento_w^2):grupoMayor` = "Endeudamiento² × Grupo mayor")
+    variables <- as.character(datos[[1]])
+    etiquetas <- unname(nombres[variables])
+    etiquetas[is.na(etiquetas)] <- variables[is.na(etiquetas)]
+    data.frame(Variable = etiquetas, Coeficiente = sprintf("%.6f", 
+        datos[[2]]), `Error robusto` = sprintf("%.6f", datos[[3]]), 
+        `Estadístico t` = sprintf("%.3f", datos[[4]]), `Valor p` = ifelse(datos[[5]] < 
+            0.001, "<0,001", sprintf("%.4f", datos[[5]])), check.names = FALSE)
+}
 tnl <- read.csv("../08_tablas/modelo_no_lineal.csv")
-knitr::kable(tnl[1:4,], digits=6)
+knitr::kable(formatear_tabla(tnl[1:4,]), row.names=FALSE)
 ```
 
 El coeficiente lineal del endeudamiento es negativo (-0,405885), mientras que el término cuadrático es positivo (0,00009842). Ambos son estadísticamente significativos.
@@ -671,7 +715,7 @@ El punto de giro estimado corresponde a un endeudamiento de 2.062,09 %, superior
 #| label: tbl-heterogeneidad
 #| tbl-cap: 'Coeficientes e interacciones por tamaño empresarial'
 th <- read.csv("../08_tablas/modelo_heterogeneidad.csv")
-knitr::kable(th[grep("endeudamiento|grupo",th[[1]]),],digits=6)
+knitr::kable(formatear_tabla(th[grepl("endeudamiento|grupo",th[[1]]),]), row.names=FALSE)
 ```
 
 Las interacciones entre el endeudamiento y los grupos de tamaño empresarial son estadísticamente significativas. Estos resultados evidencian que la relación estimada entre endeudamiento y rentabilidad no es homogénea entre los grupos analizados.
@@ -711,6 +755,15 @@ Finalmente, la investigación utiliza información correspondiente a un solo añ
 Los resultados adicionales muestran que la relación entre endeudamiento y rentabilidad presenta diferencias según el tamaño empresarial. La significancia del término cuadrático indica que la pendiente de esta relación no permanece constante. Sin embargo, el punto de giro estimado se encuentra fuera del rango observado, por lo que no existe evidencia suficiente para identificar un nivel óptimo de endeudamiento.
 
 La comparación entre grupos permite reconocer brechas descriptivas de rentabilidad que no se observan directamente en el modelo agregado. Esta evidencia complementa los antecedentes revisados y resalta la importancia de considerar la heterogeneidad empresarial en el análisis financiero.
+
+
+El análisis de heterogeneidad se relaciona con los enfoques utilizados por @attia_threshold_2023 y @khemiri_threshold_2020, quienes incorporan el tamaño empresarial en el estudio de la relación entre endeudamiento y desempeño mediante modelos no lineales con datos de panel. A diferencia de estos antecedentes, la presente investigación utiliza información transversal de empresas ecuatorianas y especificaciones cuadráticas con interacciones por tamaño relativo.
+
+En el contexto nacional, el estudio amplía el ámbito empresarial considerado por @espinoza_financiamiento_2024, al incorporar empresas de diferentes tamaños y actividades económicas, más allá de las pymes que participan en el mercado bursátil.
+
+La principal contribución empírica consiste en identificar una brecha descriptiva de rentabilidad de 1,13 puntos porcentuales entre los grupos de menor y mayor tamaño relativo, junto con diferencias estadísticamente significativas en la relación estimada entre endeudamiento y rentabilidad. Estos hallazgos respaldan la importancia de considerar la heterogeneidad empresarial, sin atribuir efectos causales al endeudamiento.
+
+Las pruebas de robustez desarrolladas corresponden principalmente al modelo lineal de referencia. Por tanto, futuras investigaciones deberán profundizar en la sensibilidad de las especificaciones cuadráticas y de las interacciones por tamaño empresarial.
 
 # Conclusiones
 

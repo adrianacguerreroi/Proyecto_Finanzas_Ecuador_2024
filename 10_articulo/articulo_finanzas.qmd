@@ -1,5 +1,5 @@
 ---
-title: "¿Crecer o quebrar? El papel del endeudamiento en la rentabilidad de las empresas ecuatorianas"
+title: "Endeudamiento y rentabilidad empresarial en Ecuador: evidencia empírica para el año 2024"
 author: "José Ordóñez, Lisbeth Jiménez, Adriana Guerrero"
 format:
   html:
@@ -18,7 +18,7 @@ lang: es
 
 # Resumen {.unnumbered}
 
-¿Hasta qué punto el endeudamiento representa una oportunidad de crecimiento o un riesgo para la rentabilidad empresarial? Esta investigación examina la relación entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024, utilizando información financiera de 145.034 empresas registrada por la Superintendencia de Compañías, Valores y Seguros del Ecuador. Mediante un enfoque cuantitativo, se desarrolla un análisis financiero, sectorial y empresarial, complementado con modelos econométricos de mínimos cuadrados ordinarios (MCO) y errores estándar robustos. Los resultados evidencian una relación negativa y estadísticamente significativa entre el endeudamiento y la rentabilidad sobre activos (ROA). En el modelo principal, que incorpora controles por tamaño empresarial y actividad económica, el coeficiente estimado es de -0,2891. Asimismo, las empresas con endeudamiento superior al 100 % presentan una rentabilidad mediana de -12,74 %, mientras que aquellas con endeudamiento positivo de hasta el 50 % alcanzan el 3,43 %. Las pruebas de robustez mantienen la relación negativa, aunque muestran variaciones importantes en su magnitud. Los hallazgos sugieren que el endeudamiento elevado se asocia con resultados financieros más desfavorables, sin establecer una relación causal.
+Esta investigación analiza la relación entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024. Se utiliza información financiera de la Superintendencia de Compañías, Valores y Seguros del Ecuador, con una muestra descriptiva de 145.034 empresas y una muestra econométrica principal de 145.033. La metodología comprende un análisis financiero, sectorial y empresarial, complementado con modelos de mínimos cuadrados ordinarios y errores estándar robustos HC1. El modelo principal incorpora controles por tamaño empresarial y actividad económica, utilizando indicadores winsorizados en los percentiles 1 y 99. Los resultados muestran una asociación negativa y estadísticamente significativa entre el endeudamiento y la rentabilidad sobre activos, con un coeficiente de -0,2891. Las pruebas de sensibilidad mantienen el signo negativo en las especificaciones basadas en ratios, aunque su magnitud varía según el tratamiento de valores extremos y la composición de la muestra. El modelo alternativo en niveles monetarios presenta un coeficiente negativo del pasivo total que no resulta significativo al 5 %. Los hallazgos deben interpretarse considerando la presencia de un denominador común y las limitaciones de utilizar información de un solo período, sin establecer relaciones causales.
 
 **Palabras clave:** endeudamiento empresarial, rentabilidad financiera, estructura de capital, rentabilidad sobre activos (ROA), análisis econométrico.
 
@@ -71,6 +71,24 @@ Nguyen y colaboradores [-@nguyen_relationship_2023] estudiaron empresas cotizada
 
 En conjunto, estas investigaciones muestran que la relación entre endeudamiento y rentabilidad no es igual en todos los países ni sectores. Para nuestro estudio de Ecuador en 2024, estos antecedentes ayudan a interpretar la asociación negativa encontrada entre endeudamiento y ROA, sin afirmar que exista necesariamente una relación causal.
 
+## Evidencia empírica en América Latina
+
+@gallegos_capital_2020 analizaron la relación entre la estructura de capital y el desempeño empresarial en Brasil, Chile, México y Perú. Sus resultados muestran que esta relación puede variar según la composición del endeudamiento y las características empresariales. Este antecedente permite contextualizar nuestra investigación dentro de la evidencia latinoamericana, aunque nuestro estudio se concentra en Ecuador durante 2024 y utiliza información de corte transversal.
+
+## Evidencia empírica en Ecuador
+
+@zambrano_rentabilidad_2021 analiza la rentabilidad, el endeudamiento y la liquidez de las microempresas ecuatorianas, aportando evidencia sobre las diferencias financieras dentro del país. Este antecedente permite contextualizar la importancia de estudiar conjuntamente los indicadores de endeudamiento y rentabilidad.
+
+@larrea_estructura_2026 examina la estructura financiera y la rentabilidad de las empresas manufactureras ecuatorianas durante 2024. Su investigación constituye un antecedente cercano al período de nuestro estudio, aunque se concentra en una actividad económica específica.
+
+## Vacío de investigación y contribución
+
+Los antecedentes revisados muestran diferencias en los resultados según el país, el sector económico, la composición de la deuda y los indicadores utilizados. En Ecuador, parte de la evidencia examinada se concentra en determinados tamaños empresariales o actividades económicas.
+
+En este contexto, la presente investigación amplía el análisis mediante una muestra de empresas pertenecientes a diferentes actividades económicas durante 2024, incorporando controles por tamaño empresarial y sector.
+
+La contribución metodológica consiste en evaluar la sensibilidad de las estimaciones frente a distintos límites de winsorización, observaciones influyentes, criterios de exclusión y la utilización de un denominador común en los indicadores financieros. Además, se documenta el procedimiento de construcción de la muestra mediante scripts reproducibles en R.
+
 # Objetivos
 
 ## Objetivo general
@@ -79,14 +97,35 @@ Analizar la relación entre el endeudamiento y la rentabilidad de las empresas e
 
 ## Objetivos específicos
 
-1. Describir los niveles de endeudamiento y rentabilidad de las empresas ecuatorianas durante 2024, identificando diferencias según el sector económico y el tamaño empresarial.
-2. Estimar la relación entre el endeudamiento y la rentabilidad sobre activos (ROA) mediante modelos de mínimos cuadrados ordinarios, incorporando controles empresariales y pruebas de robustez.
+1. Describir los niveles de endeudamiento y rentabilidad de las empresas ecuatorianas durante 2024, considerando las diferencias sectoriales y los niveles de endeudamiento.
+2. Estimar la relación entre el endeudamiento y la rentabilidad sobre activos mediante modelos de mínimos cuadrados ordinarios, incorporando controles por tamaño empresarial y actividad económica.
+3. Evaluar la sensibilidad de los resultados econométricos frente al tratamiento de valores extremos, los criterios de selección de la muestra y la construcción de los indicadores financieros.
 
 # Datos y metodología
 
 ## Fuente de información
 
 La investigación utiliza información financiera correspondiente al año 2024, obtenida de los estados financieros registrados en la Superintendencia de Compañías, Valores y Seguros del Ecuador. La base de datos comprende 145.034 empresas ecuatorianas pertenecientes a diferentes actividades económicas y tamaños empresariales. Esta información permite examinar las diferencias en los niveles de endeudamiento y rentabilidad, a partir de los resultados financieros reportados por las empresas durante el período de estudio.
+
+## Depuración y selección de la muestra
+
+La base original contiene 148.090 registros correspondientes al año 2024. En primer lugar, se excluyeron 3.052 empresas con activos iguales a cero, debido a que no es posible calcular los indicadores financieros cuando su denominador es cero.
+
+Posteriormente, se verificó la identidad contable entre activos, pasivos y patrimonio, utilizando una tolerancia de 0,01 dólares sobre la diferencia redondeada a dos decimales. Este procedimiento excluyó cuatro registros, obteniendo una muestra de 145.034 empresas. La tolerancia utilizada corresponde a la reconstrucción del procedimiento original y su sensibilidad se evaluó mediante una tolerancia alternativa de un dólar.
+
+Para el modelo econométrico principal se excluyó una observación perteneciente al sector U, correspondiente a organizaciones y órganos extraterritoriales. Este sector contiene una sola empresa, lo que genera un valor de apalancamiento estadístico igual a uno. Por esta razón, la muestra del segundo modelo comprende 145.033 empresas.
+
+```{r}
+#| label: tbl-muestra
+#| tbl-cap: "Proceso de depuración y selección de la muestra"
+#| echo: false
+datos <- read.csv("../08_tablas/registro_exclusiones.csv")
+res <- read.csv("../08_tablas/resumen_modelos.csv")
+datos <- rbind(datos, data.frame(Etapa = "Muestra del modelo principal", Observaciones = res$Observaciones[2], Exclusiones = tail(datos$Observaciones, 1) - res$Observaciones[2]))
+knitr::kable(datos, format.args = list(big.mark = ".", decimal.mark = ","))
+```
+
+*Nota.* Elaboración propia a partir del proceso de depuración de la base financiera de 2024.
 
 ## Variables e indicadores financieros
 
@@ -104,6 +143,44 @@ $$
 
 Adicionalmente, se consideran las diferencias de tamaño empresarial y actividad económica para analizar la relación entre endeudamiento y rentabilidad. La actividad económica se identifica mediante la clasificación sectorial disponible en la base financiera.
 
+### Validación de las cuentas contables
+
+Para garantizar la correcta construcción de los indicadores financieros, se verificaron los códigos de las cuentas mediante el catálogo contable correspondiente a la base de datos de 2024.
+
+| Código | Cuenta contable | Utilización |
+|:---|:---|:---|
+| 1 | Activo | ROA, endeudamiento y tamaño empresarial |
+| 2 | Pasivo | Endeudamiento empresarial |
+| 3 | Patrimonio neto | Validación de la identidad contable |
+| 707 | Ganancia (pérdida) neta del período | ROA |
+
+: Validación de las cuentas contables {#tbl-cuentas}
+
+*Nota.* Elaboración propia con base en el catálogo de cuentas de la Superintendencia de Compañías, Valores y Seguros.
+
+La revisión de la base original permitió identificar 3.052 registros con activos iguales a cero. No se encontraron activos negativos, pasivos negativos ni valores faltantes en las cuatro cuentas analizadas. La validación permitió comprobar la correspondencia entre las cuentas contables y los indicadores utilizados en la investigación.
+
+### Auditoría de activos y pasivos
+
+La revisión de la información financiera permitió identificar empresas con activos de valores reducidos y empresas cuyos pasivos superan sus activos. Estas condiciones son relevantes porque pueden generar valores extremos en los indicadores financieros.
+
+```{r}
+#| label: tbl-activos
+#| tbl-cap: "Auditoría de activos y pasivos"
+#| echo: false
+datos <- read.csv("../08_tablas/auditoria_activos.csv")
+knitr::kable(datos, col.names = c("Condición", "Número de empresas"),
+  format.args = list(big.mark = ".", decimal.mark = ","))
+```
+
+*Nota.* Elaboración propia a partir de la auditoría de la base financiera de 2024. Las condiciones pueden coincidir en una misma empresa.
+
+Dentro de la muestra depurada de 145.034 empresas, se identificaron 151 empresas con activos inferiores a un dólar (0,10 %) y 33.132 empresas con activos inferiores a 1.000 dólares (22,84 %). Estos valores pueden generar indicadores financieros considerablemente elevados debido al reducido valor de su denominador.
+
+Por otra parte, 15.276 empresas presentan pasivos superiores a sus activos, lo que representa el 10,53 % de la muestra depurada. Esta condición refleja una situación patrimonial desfavorable, pero no permite afirmar que las empresas se encuentren en quiebra.
+
+Estas observaciones se conservaron en el análisis principal para evitar exclusiones arbitrarias. Sin embargo, se evaluó la sensibilidad de los resultados mediante una estimación alternativa que considera únicamente empresas con activos iguales o superiores a 1.000 dólares.
+
 ## Modelo econométrico
 
 Para examinar la relación entre el endeudamiento y la rentabilidad empresarial se estimaron modelos de mínimos cuadrados ordinarios (MCO). El primer modelo considera únicamente el endeudamiento como variable explicativa, mientras que el segundo incorpora el tamaño empresarial y controles por actividad económica. Este último constituye la especificación principal de la investigación.
@@ -116,6 +193,50 @@ En esta ecuación, ROA representa la rentabilidad sobre activos; END corresponde
 
 Para reducir la influencia de valores extremos se utilizaron versiones winsorizadas del ROA y del endeudamiento, con límites próximos a los percentiles 1 y 99. Además, se calcularon errores estándar robustos para evaluar la significancia estadística de los coeficientes. Los resultados se interpretan como asociaciones estadísticas y no como efectos causales.
 
+## Tratamiento de valores extremos
+
+Debido a la presencia de valores extremos en los indicadores financieros, se aplicó la winsorización en los percentiles 1 y 99 del endeudamiento y del ROA. Este procedimiento limita la influencia de los valores extremos sin eliminar observaciones de la muestra.
+
+La elección de estos percentiles busca mantener la mayor parte de la distribución original y reducir la influencia de valores excepcionalmente elevados o reducidos. No obstante, estos límites no constituyen un criterio único, por lo que se evaluaron diferentes alternativas.
+
+```{r}
+#| label: tbl-winsorizacion
+#| tbl-cap: "Límites de winsorización de los indicadores financieros"
+#| echo: false
+datos <- read.csv("../08_tablas/auditoria_winsorizacion.csv")
+knitr::kable(datos, digits = 2,
+  col.names = c("Variable", "Percentil 1", "Percentil 99", "Valores modificados"),
+  format.args = list(big.mark = ".", decimal.mark = ","))
+```
+
+*Nota.* Elaboración propia a partir de la base financiera depurada de 2024.
+
+La winsorización modificó 1.451 valores del endeudamiento y 2.902 valores del ROA, sin reducir el número de empresas de la muestra.
+
+### Sensibilidad a los límites de winsorización
+
+```{r}
+#| label: tbl-sensibilidad-winsor
+#| tbl-cap: "Sensibilidad a los límites de winsorización"
+#| echo: false
+datos <- read.csv("../08_tablas/sensibilidad_winsorizacion.csv")
+f <- function(x) formatC(x, digits = 4, format = "f", decimal.mark = ",")
+tabla <- data.frame(
+  Percentiles = paste(datos$Percentil_inferior, datos$Percentil_superior, sep = " - "),
+  Coeficiente = f(datos$Coeficiente),
+  Error = f(datos$Error_estandar),
+  IC95 = paste0("[", f(datos$IC95_inferior), "; ", f(datos$IC95_superior), "]"),
+  Valor_p = ifelse(datos$Valor_p < 0.001, "<0,001", f(datos$Valor_p)),
+  R2 = f(datos$R2))
+knitr::kable(tabla, col.names = c("Percentiles", "Coeficiente", "Error robusto", "IC al 95 %", "Valor p", "R²"))
+```
+
+*Nota.* Todas las estimaciones utilizan 145.033 empresas, controles por tamaño y sector económico y errores estándar robustos HC1. Los percentiles se recalcularon sobre la muestra del modelo principal.
+
+Los resultados muestran que el endeudamiento mantiene una asociación negativa y estadísticamente significativa con la rentabilidad bajo los cuatro límites analizados. Sin embargo, los coeficientes varían entre -0,2891 y -0,1537, lo que evidencia que la magnitud de la relación es sensible al tratamiento de los valores extremos.
+
+Por lo tanto, la winsorización permite reducir la influencia de observaciones extremas, pero no elimina las limitaciones metodológicas asociadas con la construcción de los indicadores financieros.
+
 # Resultados y análisis
 
 ## Diagnóstico financiero
@@ -124,16 +245,27 @@ El análisis descriptivo comprende 145.034 empresas ecuatorianas durante 2024. L
 
 En cuanto a la rentabilidad, el ROA promedio fue de -9,35 %, mientras que la mediana se ubicó en 0 %. Esto refleja que, aunque algunas empresas registraron resultados positivos, también existen empresas con pérdidas importantes que afectan la rentabilidad promedio. En conjunto, los resultados evidencian diferencias importantes en la situación financiera de las empresas analizadas.
 
-La Tabla 1 presenta las principales estadísticas descriptivas de los indicadores financieros.
+La @tbl-descriptivas presenta las principales estadísticas descriptivas de los indicadores financieros.
 
-| Indicador | Endeudamiento (%) | ROA (%) |
-|:---|---:|---:|
-| Observaciones | 145.034 | 145.034 |
-| Media | 68,85 | -9,35 |
-| Mediana | 31,89 | 0,00 |
-| Desviación estándar | 169,65 | 84,22 |
-| Mínimo | 0,00 | -673,46 |
-| Máximo | 1.399,78 | 88,19 |
+```{r}
+#| label: tbl-descriptivas
+#| tbl-cap: "Estadísticas descriptivas de los indicadores financieros"
+#| echo: false
+datos <- read.csv("../08_tablas/tabla_descriptiva_reproducida.csv")
+tabla <- data.frame(
+  Indicador = c("Observaciones", "Media", "Mediana",
+    "Desviación estándar", "Mínimo", "Máximo"),
+  Endeudamiento = as.numeric(datos[1, -1]),
+  ROA = as.numeric(datos[2, -1]))
+for (j in 2:3) {
+  valores <- tabla[[j]]
+  tabla[[j]] <- formatC(valores, format = "f", digits = 2, big.mark = ".", decimal.mark = ",")
+  tabla[[j]][1] <- formatC(valores[1], format = "f", digits = 0, big.mark = ".", decimal.mark = ",")
+}
+knitr::kable(tabla, digits = 2,
+  col.names = c("Indicador", "Endeudamiento (%)", "ROA (%)"),
+  format.args = list(big.mark = ".", decimal.mark = ","))
+```
 
 *Nota.* Estadísticas descriptivas calculadas con la base financiera de empresas ecuatorianas, 2024. Los indicadores corresponden a las variables utilizadas en el análisis econométrico.
 
@@ -145,13 +277,13 @@ En relación con la distribución empresarial, el comercio al por mayor y menor 
 
 En conjunto, los resultados reflejan diferencias importantes en la situación financiera de los sectores analizados. Aunque algunas actividades presentan simultáneamente niveles elevados de endeudamiento y rentabilidades negativas, estas diferencias no permiten establecer una relación causal, debido a que cada sector presenta condiciones económicas y empresariales particulares.
 
-La Figura 2 presenta las diferencias en los niveles de endeudamiento por actividad económica.
+La @fig-endeudamiento-sectorial presenta las diferencias en los niveles de endeudamiento por actividad económica.
 
-![Endeudamiento promedio por sector económico](graficos/grafico2_endeudamiento_sectorial.png){#fig-endeudamiento-sectorial width=90%}
+![Endeudamiento promedio por sector económico](../07_graficos/reproducidos/grafico2_endeudamiento_sectorial.png){#fig-endeudamiento-sectorial width=90%}
 
-La Figura 3 muestra la rentabilidad sobre activos por actividad económica.
+La @fig-roa-sectorial muestra la rentabilidad sobre activos por actividad económica.
 
-![Rentabilidad promedio por sector económico](graficos/grafico3_roa_sectorial.png){#fig-roa-sectorial width=90%}
+![Rentabilidad promedio por sector económico](../07_graficos/reproducidos/grafico3_roa_sectorial.png){#fig-roa-sectorial width=90%}
 
 ## Diagnóstico empresarial
 
@@ -161,14 +293,24 @@ Por otra parte, las empresas sin deuda registraron un ROA promedio de -4,31 %. L
 
 En conjunto, los resultados muestran que las empresas con niveles moderados de endeudamiento presentan una mayor rentabilidad promedio que aquellas con niveles elevados de deuda. No obstante, estas diferencias representan asociaciones descriptivas y no permiten establecer que el endeudamiento sea la causa directa de las pérdidas empresariales.
 
-La Tabla 2 presenta los principales resultados según el nivel de endeudamiento.
+La @tbl-empresarial presenta los principales resultados según el nivel de endeudamiento.
 
-| Nivel de endeudamiento | Empresas | ROA promedio (%) | ROA mediano (%) |
-|:---|---:|---:|---:|
-| Sin deuda | 45.711 | -4,31 | 0,00 |
-| Hasta 50 % | 37.436 | 10,25 | 3,43 |
-| Entre 50 % y 100 % | 46.611 | 1,53 | 1,05 |
-| Más de 100 % | 15.276 | -105,70 | -12,74 |
+```{r}
+#| label: tbl-empresarial
+#| tbl-cap: "Rentabilidad según el nivel de endeudamiento"
+#| echo: false
+datos <- read.csv("../08_tablas/tabla_empresarial_reproducida.csv")
+tabla <- data.frame(
+  Nivel = c("Sin deuda", "Hasta 50 %",
+    "Entre 50 % y 100 %", "Más de 100 %"),
+  Empresas = datos$Empresas,
+  ROA_promedio = datos$ROA_promedio,
+  ROA_mediano = datos$ROA_mediano)
+knitr::kable(tabla, digits = 2,
+  col.names = c("Nivel de endeudamiento", "Empresas",
+    "ROA promedio (%)", "ROA mediano (%)"),
+  format.args = list(big.mark = ".", decimal.mark = ","))
+```
 
 *Nota.* Elaboración propia con datos financieros de empresas ecuatorianas, 2024.
 
@@ -182,19 +324,52 @@ Por otra parte, el tamaño empresarial presenta un coeficiente positivo de 4,169
 
 El coeficiente de determinación (R²) aumenta de 0,3458 en el Modelo 1 a 0,3693 en el Modelo 2. Esto significa que la incorporación del tamaño empresarial y los controles sectoriales mejora la capacidad explicativa del modelo. Sin embargo, los resultados representan asociaciones estadísticas y no permiten establecer efectos causales.
 
-**Tabla 3. Resultados de los modelos econométricos**
 
-| Variable | Modelo 1 | Modelo 2 |
-|:---|---:|---:|
-| Endeudamiento (%) | -0,2919*** | -0,2891*** |
-| Error estándar robusto | (0,0046) | (0,0046) |
-| Tamaño empresarial | — | 4,1692*** |
-| Error estándar robusto | — | (0,0707) |
-| Controles sectoriales | No | Sí |
-| R² | 0,3458 | 0,3693 |
-| Observaciones | 145.034 | 145.033 |
+```{r}
+#| label: tbl-modelos
+#| tbl-cap: "Resultados de los modelos econométricos"
+#| echo: false
+m1 <- read.csv("../08_tablas/modelo1_reproducido.csv")
+m2 <- read.csv("../08_tablas/modelo2_reproducido.csv")
+res <- read.csv("../08_tablas/resumen_modelos.csv")
+d1 <- m1[m1$X == "endeudamiento_w", ]
+d2 <- m2[m2$X == "endeudamiento_w", ]
+t2 <- m2[m2$X == "tamano", ]
+f <- function(x) formatC(x, digits = 4, format = "f", decimal.mark = ",")
+coef <- function(x) paste0(f(x$Estimate), ifelse(x$Pr...t.. < 0.01, "***", ""))
+ee <- function(x) paste0("(", f(x$Std..Error), ")")
+n <- function(x) format(x, big.mark = ".", decimal.mark = ",", scientific = FALSE, trim = TRUE)
+tabla <- data.frame(
+  Variable = c("Endeudamiento (%)", "Error estándar robusto",
+    "Tamaño empresarial", "Error estándar robusto",
+    "Controles sectoriales", "R²", "Observaciones"),
+  Modelo1 = c(coef(d1), ee(d1), "—", "—",
+    "No", f(res$R2[1]), n(res$Observaciones[1])),
+  Modelo2 = c(coef(d2), ee(d2), coef(t2), ee(t2),
+    "Sí", f(res$R2[2]), n(res$Observaciones[2])))
+knitr::kable(tabla, col.names = c("Variable", "Modelo 1", "Modelo 2"))
+```
 
 *Nota.* Errores estándar robustos HC1 entre paréntesis. *** indica significancia estadística al 1 %. Elaboración propia con datos financieros de empresas ecuatorianas, 2024.
+
+## Análisis de varianza (ANOVA)
+
+La tabla presenta el análisis secuencial de varianza del modelo de rentabilidad empresarial.
+
+```{r}
+#| label: tbl-anova
+#| tbl-cap: "Análisis de varianza del modelo principal"
+#| echo: false
+datos <- read.csv("../08_tablas/tabla_anova_reproducida.csv")
+datos$X <- c("Endeudamiento", "Tamaño empresarial", "Sector", "Residuos")
+datos$Pr..F. <- ifelse(is.na(datos$Pr..F.), "—", ifelse(datos$Pr..F. < 0.001, "<0,001", format(datos$Pr..F.)))
+knitr::kable(datos, digits = 3,
+  col.names = c("Variable", "GL", "Suma de cuadrados",
+    "Cuadrado medio", "Estadístico F", "Valor p"),
+  format.args = list(big.mark = ".", decimal.mark = ","))
+```
+
+*Nota.* ANOVA secuencial convencional, no ajustado por heterocedasticidad. La inferencia principal se basa en errores estándar robustos HC1.
 
 ## Pruebas de robustez
 
@@ -202,45 +377,223 @@ Para comprobar la estabilidad de los resultados econométricos, se realizaron tr
 
 Los resultados muestran que el endeudamiento mantiene una relación negativa con la rentabilidad en las tres estimaciones. El modelo winsorizado presenta un coeficiente de -0,2891, mientras que el modelo sin winsorizar registra -0,0596. Por su parte, al considerar empresas con activos de al menos 1.000 dólares, el coeficiente alcanza -0,6575.
 
-**Tabla 4. Pruebas de robustez**
 
-| Modelo | Coeficiente | Error robusto | Valor p | Empresas |
-|:--|--:|--:|--:|--:|
-| Winsorizado 1 %-99 % | -0,2891 | 0,0046 | <0,001 | 145.033 |
-| Sin winsorizar | -0,0596 | 0,0064 | <0,001 | 145.033 |
-| Activos >= 1.000 USD | -0,6575 | 0,2712 | 0,0153 | 111.901 |
+```{r}
+#| label: tbl-robustez
+#| tbl-cap: "Pruebas de robustez"
+#| echo: false
+datos <- read.csv("../08_tablas/tabla_robustez_reproducida.csv")
+f <- function(x) formatC(x, digits = 4, format = "f", decimal.mark = ",")
+tabla <- data.frame(
+  Modelo = c("Winsorizado 1 %-99 %", "Sin winsorizar", "Activos >= 1.000 USD (sin winsorizar)"),
+  Coeficiente = f(datos$Coeficiente),
+  Error = f(datos$Error_estandar),
+  IC95 = paste0("[", f(datos$IC95_inferior), "; ", f(datos$IC95_superior), "]"),
+  Valor_p = ifelse(datos$Valor_p < 0.001, "<0,001", f(datos$Valor_p)),
+  Empresas = format(datos$Observaciones, big.mark = ".", decimal.mark = ",", trim = TRUE))
+knitr::kable(tabla, col.names = c("Modelo", "Coeficiente",
+  "Error robusto", "IC al 95 %", "Valor p", "Empresas"))
+```
 
 *Nota.* Elaboración propia con información financiera de empresas ecuatorianas, 2024.
 
 Desde el punto de vista económico, estos resultados indican que las empresas con mayores niveles de endeudamiento tienden a presentar una menor rentabilidad sobre sus activos. Sin embargo, las diferencias entre los coeficientes muestran que la magnitud de esta relación cambia al modificar el tratamiento de los valores extremos y la muestra de empresas. Por lo tanto, aunque la asociación negativa se mantiene, no se puede afirmar que el endeudamiento sea la causa directa de una menor rentabilidad.
 
+## Evaluación del denominador común
+
+El endeudamiento y el ROA comparten el activo total como denominador. Esta característica puede influir en la asociación estadística entre ambos indicadores, especialmente cuando las empresas presentan activos de valores reducidos.
+
+Para evaluar esta limitación, se calcularon las correlaciones entre ambos indicadores según diferentes rangos de activos.
+
+```{r}
+#| label: tbl-denominador
+#| tbl-cap: "Correlaciones según el rango de activos"
+#| echo: false
+datos <- read.csv("../08_tablas/auditoria_denominador.csv")
+tabla <- datos[, c("rango_activos", "Empresas", "Correlacion_original", "Correlacion_winsorizada")]
+knitr::kable(tabla, digits = 4,
+  col.names = c("Rango de activos (USD)", "Empresas", "Correlación original", "Correlación winsorizada"),
+  format.args = list(big.mark = ".", decimal.mark = ","))
+```
+
+*Nota.* Elaboración propia a partir de la muestra depurada de 145.034 empresas.
+
+Los resultados muestran correlaciones negativas en todos los rangos de activos. Sin embargo, su magnitud varía según el nivel de activos y el tratamiento de los valores extremos.
+
+### Modelo alternativo en niveles monetarios
+
+Como prueba complementaria, se estimó un modelo que utiliza la ganancia neta como variable dependiente y el pasivo total y el activo total como variables explicativas, incorporando controles sectoriales.
+
+$$
+GANANCIA_i = \beta_0 + \beta_1 PASIVO_i + \beta_2 ACTIVO_i + \sum_{s=1}^{S-1}\gamma_s SECTOR_{is} + \varepsilon_i
+$$
+
+```{r}
+#| label: tbl-niveles
+#| tbl-cap: "Modelo alternativo en niveles monetarios"
+#| echo: false
+datos <- read.csv("../08_tablas/modelo_niveles.csv")
+datos <- datos[match(c("CUENTA_2", "CUENTA_1"), datos$X), ]
+f <- function(x) formatC(x, digits = 4, format = "f", decimal.mark = ",")
+tabla <- data.frame(
+  Variable = c("Pasivo total", "Activo total"),
+  Coeficiente = f(datos$Estimate),
+  Error = f(datos$Std..Error),
+  IC95 = paste0("[", f(datos$Estimate - 1.96 * datos$Std..Error), "; ", f(datos$Estimate + 1.96 * datos$Std..Error), "]"),
+  Valor_p = ifelse(datos$Pr...t.. < 0.001, "<0,001", f(datos$Pr...t..)))
+knitr::kable(tabla, col.names = c("Variable", "Coeficiente", "Error robusto", "IC al 95 %", "Valor p"))
+```
+
+*Nota.* Modelo con controles sectoriales, 145.033 observaciones y errores estándar robustos HC1.
+
+El coeficiente del pasivo total es negativo (-0,0591), pero no resulta estadísticamente significativo al nivel del 5 %. Por su parte, el activo total presenta un coeficiente positivo y estadísticamente significativo.
+
+Esta especificación analiza una relación diferente a la del modelo basado en indicadores porcentuales. Por lo tanto, sus coeficientes no son directamente comparables y no se puede descartar la influencia del denominador común sobre los resultados del modelo principal.
+
+## Pruebas de diagnóstico econométrico
+
+### Prueba de heterocedasticidad
+
+Para evaluar el cumplimiento del supuesto de varianza constante de los errores, se aplicó la prueba de Breusch-Pagan al modelo econométrico principal.
+
+La prueba presentó un estadístico de 31.457, con 22 grados de libertad y un valor p inferior a 0,001. Por lo tanto, se rechaza la hipótesis nula de homocedasticidad, lo que evidencia la presencia de heterocedasticidad en el modelo.
+
+Ante este resultado, se utilizaron errores estándar robustos HC1 para realizar las pruebas de significancia estadística y construir los intervalos de confianza de los coeficientes.
+
+### Significancia conjunta de los controles sectoriales
+
+Para evaluar la importancia de incorporar la actividad económica en el modelo, se realizó una prueba de Wald con errores estándar robustos.
+
+| Prueba | Estadístico | Grados de libertad | Valor p |
+|:---|---:|:---:|---:|
+| Breusch-Pagan | 31.457 | 22 | <0,001 |
+| Wald robusta (F) | 9,1499 | 20; 145.010 | <0,001 |
+
+: Pruebas de diagnóstico econométrico {#tbl-diagnostico}
+
+*Nota.* Elaboración propia a partir de las pruebas econométricas realizadas en R.
+
+La prueba de Wald presentó un estadístico F de 9,1499 y un valor p inferior a 0,001. Este resultado permite rechazar la hipótesis nula de que los coeficientes sectoriales son conjuntamente iguales a cero, respaldando la incorporación de controles por actividad económica en el modelo principal.
+
+Los errores estándar robustos permiten realizar una inferencia estadística más adecuada ante la heterocedasticidad, aunque no eliminan este problema ni garantizan una interpretación causal de los resultados.
+
+## Análisis de observaciones influyentes
+
+Para evaluar la influencia de determinadas observaciones sobre los resultados del modelo econométrico, se utilizó la distancia de Cook. Como criterio de identificación se consideró el umbral de 4/n, donde n representa el número de observaciones del modelo principal.
+
+$$
+D_i > \frac{4}{n}
+$$
+
+```{r}
+#| label: tbl-cook
+#| tbl-cap: "Diagnóstico de observaciones influyentes"
+#| echo: false
+datos <- read.csv("../08_tablas/auditoria_cook.csv")
+tabla <- data.frame(
+  Indicador = c("Observaciones", "Umbral de referencia", "Distancia máxima", "Observaciones influyentes", "Porcentaje"),
+  Resultado = c(formatC(datos$Observaciones, format = "d", big.mark = ".", decimal.mark = ","),
+  formatC(datos$Umbral, digits = 8, format = "f", decimal.mark = ","),
+  formatC(datos$Distancia_maxima, digits = 8, format = "f", decimal.mark = ","),
+  formatC(datos$Influyentes, format = "d", big.mark = ".", decimal.mark = ","),
+  paste0(formatC(datos$Porcentaje, digits = 2, format = "f", decimal.mark = ","), " %")))
+knitr::kable(tabla)
+```
+
+*Nota.* Elaboración propia a partir del modelo econométrico principal.
+
+Se identificaron 4.701 observaciones potencialmente influyentes, correspondientes al 3,24 % de la muestra. Para comprobar su influencia sobre los resultados, se realizó una estimación alternativa sin estas observaciones.
+
+```{r}
+#| label: tbl-sensibilidad-cook
+#| tbl-cap: "Sensibilidad a las observaciones influyentes"
+#| echo: false
+datos <- read.csv("../08_tablas/sensibilidad_cook.csv")
+f <- function(x) formatC(x, digits = 4, format = "f", decimal.mark = ",")
+tabla <- data.frame(
+  Modelo = c("Modelo principal", "Sin observaciones influyentes"),
+  Coeficiente = f(datos$Coeficiente),
+  Error = f(datos$Error_estandar),
+  IC95 = paste0("[", f(datos$IC95_inferior), "; ", f(datos$IC95_superior), "]"),
+  Valor_p = ifelse(datos$Valor_p < 0.001, "<0,001", f(datos$Valor_p)),
+  Observaciones = formatC(datos$Observaciones, format = "d", big.mark = ".", decimal.mark = ","),
+  R2 = f(datos$R2))
+knitr::kable(tabla, col.names = c("Modelo", "Coeficiente", "Error robusto", "IC al 95 %", "Valor p", "Observaciones", "R²"))
+```
+
+*Nota.* Ambas estimaciones incorporan controles por tamaño empresarial y actividad económica, con errores estándar robustos HC1.
+
+Al excluir las observaciones potencialmente influyentes, el coeficiente del endeudamiento pasa de -0,2891 a -0,2383. Aunque disminuye su magnitud, la asociación negativa y estadísticamente significativa se mantiene.
+
+Las observaciones identificadas no necesariamente representan errores en la información financiera. Por esta razón, se conservaron en el modelo principal y su exclusión se utilizó únicamente como prueba de sensibilidad.
+
+## Sensibilidad a los criterios de exclusión
+
+Con la finalidad de comprobar si las decisiones adoptadas durante la depuración de la base financiera condicionan los resultados del modelo principal, se realizaron estimaciones alternativas considerando diferentes criterios de selección de la muestra.
+
+La primera estimación alternativa incorpora la única empresa perteneciente al sector U. Su exclusión del modelo principal responde a que constituye una categoría con una sola observación, cuyo valor de apalancamiento estadístico es igual a uno, lo que genera dificultades para la estimación de la varianza robusta.
+
+La segunda estimación excluye las 16 empresas que presentan códigos sectoriales vacíos, las cuales fueron consideradas como una categoría de referencia en el modelo principal.
+
+Finalmente, la tercera estimación utiliza una tolerancia de un dólar para la validación de la identidad contable, en lugar de la tolerancia de un centavo aplicada inicialmente.
+
+```{r}
+#| label: tbl-exclusiones
+#| tbl-cap: "Sensibilidad a los criterios de exclusión"
+#| echo: false
+datos <- read.csv("../08_tablas/sensibilidad_exclusiones.csv")
+f <- function(x) formatC(x, digits = 7, format = "f", decimal.mark = ",")
+tabla <- data.frame(
+  Modelo = c("Principal", "Incluyendo sector U", "Sin códigos sectoriales vacíos", "Tolerancia contable de 1 USD"),
+  Coeficiente = f(datos$Coeficiente),
+  Error = f(datos$Error_estandar),
+  IC95 = paste0("[", f(datos$IC95_inferior), "; ", f(datos$IC95_superior), "]"),
+  Observaciones = formatC(datos$Observaciones, format = "d", big.mark = ".", decimal.mark = ","),
+  R2 = f(datos$R2))
+knitr::kable(tabla, col.names = c("Modelo", "Coeficiente", "Error robusto", "IC al 95 %", "Observaciones", "R²"))
+```
+
+*Nota.* Las estimaciones incorporan controles por tamaño y actividad económica. Los errores estándar corresponden al estimador HC1. Los resultados de inferencia del modelo que incluye el sector U deben interpretarse con cautela debido al apalancamiento unitario de dicha observación.
+
+Los resultados muestran que el coeficiente del endeudamiento permanece prácticamente constante en las cuatro especificaciones. Por lo tanto, la asociación negativa observada en el modelo principal no presenta cambios sustanciales ante los criterios alternativos de exclusión evaluados.
+
+Estas pruebas respaldan la estabilidad de los resultados frente a las decisiones de selección de la muestra, aunque no eliminan las demás limitaciones metodológicas de la investigación.
+
 # Discusión
 
-Los resultados de esta investigación muestran una relación negativa entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024. En el modelo econométrico que incorpora el tamaño empresarial y el sector económico, el coeficiente del endeudamiento fue de -0,2891. Esto significa que, dentro de la muestra analizada y manteniendo constantes las variables de control, un aumento de un punto porcentual en el indicador de endeudamiento se asocia con una disminución aproximada de 0,2891 puntos porcentuales en la rentabilidad sobre activos.
+Los resultados de esta investigación muestran una asociación negativa entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024. En el modelo econométrico principal, que incorpora controles por tamaño empresarial y actividad económica, el coeficiente del endeudamiento fue de -0,2891. Esto significa que un incremento de un punto porcentual en el indicador de endeudamiento winsorizado se asocia con una disminución aproximada de 0,2891 puntos porcentuales en el ROA winsorizado, manteniendo constantes las variables de control.
 
-Este resultado puede interpretarse desde las teorías de estructura de capital. @myers_capital_1984 plantea que las decisiones de financiamiento empresarial deben analizarse considerando los costos y beneficios asociados con la deuda. Desde esta perspectiva, el endeudamiento puede facilitar el financiamiento de las actividades empresariales, pero también generar compromisos que afectan los resultados financieros. Por ello, una mayor participación de las obligaciones dentro de los activos no necesariamente se relaciona con una mayor rentabilidad.
+Este resultado puede interpretarse desde las teorías de estructura de capital. @myers_capital_1984 plantea que las decisiones de financiamiento empresarial deben analizarse considerando los costos y beneficios asociados con la deuda. Desde esta perspectiva, el endeudamiento puede facilitar el financiamiento de las actividades empresariales, pero también generar compromisos que afectan los resultados financieros. Por ello, una mayor participación de los pasivos respecto a los activos no necesariamente se relaciona con una mayor rentabilidad.
 
-Por otra parte, @modigliani_cost_1958 constituye una referencia fundamental para comprender la relación entre la estructura de financiamiento y el valor empresarial bajo determinados supuestos teóricos. Los resultados encontrados en Ecuador no permiten comprobar directamente dicha teoría, pero muestran la importancia de considerar las condiciones financieras observadas en las empresas al estudiar la relación entre deuda y rentabilidad.
+Por otra parte, @modigliani_cost_1958 constituye una referencia fundamental para comprender la relación entre la estructura de financiamiento y el valor empresarial bajo determinados supuestos teóricos. Los resultados encontrados en Ecuador no permiten comprobar directamente dicha teoría, pero muestran la importancia de considerar las condiciones financieras de las empresas al estudiar la relación entre endeudamiento y rentabilidad.
 
-En relación con la evidencia empírica, @abor_effect_2005 encontró que la relación entre estructura de capital y rentabilidad puede variar según la composición del endeudamiento. Aunque su investigación corresponde a empresas de Ghana y utiliza un contexto diferente, permite reconocer que los resultados financieros asociados con la deuda no son necesariamente iguales entre empresas y países. En nuestro estudio, la asociación negativa observada debe interpretarse considerando las características particulares de las empresas ecuatorianas.
+En relación con la evidencia empírica, @abor_effect_2005 encontró que la relación entre estructura de capital y rentabilidad puede variar según la composición del endeudamiento. Aunque su investigación corresponde a empresas de Ghana y utiliza un contexto diferente, permite reconocer que los resultados financieros asociados con la deuda no son necesariamente iguales entre empresas y países.
 
-El diagnóstico empresarial también muestra diferencias importantes según los niveles de endeudamiento. Las empresas con endeudamiento positivo de hasta el 50 % registraron una rentabilidad media de 10,25 %, mientras que aquellas con endeudamiento superior al 100 % presentaron una rentabilidad media de -105,70 %. Estas diferencias evidencian que los grupos empresariales con mayores obligaciones respecto a sus activos presentan, en promedio, resultados financieros más desfavorables. Sin embargo, estos valores también pueden estar influenciados por empresas con pérdidas elevadas.
+El diagnóstico empresarial también muestra diferencias importantes según los niveles de endeudamiento. Las empresas con endeudamiento positivo de hasta el 50 % registraron una rentabilidad media winsorizada de 10,25 %, mientras que aquellas con endeudamiento superior al 100 % presentaron una rentabilidad media de -105,70 %. Estas diferencias muestran resultados financieros más desfavorables en el grupo con mayores niveles de endeudamiento, aunque no permiten establecer una relación causal ni afirmar que dichas empresas se encuentren en quiebra.
 
-Las pruebas de robustez refuerzan parcialmente los resultados del modelo principal, debido a que el coeficiente del endeudamiento conserva su signo negativo en las tres estimaciones. No obstante, su magnitud cambia considerablemente cuando se utilizan datos sin winsorizar o se restringe la muestra a empresas con activos de al menos 1.000 dólares. Esto indica que los resultados son sensibles al tratamiento de los valores extremos y a la composición de la muestra.
+Las pruebas de robustez muestran que el coeficiente del endeudamiento conserva su signo negativo cuando se utilizan datos sin winsorizar y cuando se restringe la muestra a empresas con activos de al menos 1.000 dólares. Sin embargo, las diferencias en la magnitud de los coeficientes evidencian que los resultados son sensibles al tratamiento de los valores extremos y a la composición de la muestra.
 
-Finalmente, es importante reconocer que esta investigación utiliza información correspondiente a un solo año. Por lo tanto, los resultados permiten identificar asociaciones estadísticas, pero no establecer que un mayor endeudamiento provoque directamente una menor rentabilidad. También es posible que las empresas con baja rentabilidad recurran a mayores niveles de financiamiento externo. En consecuencia, futuras investigaciones podrían incorporar información de varios años y métodos que permitan examinar con mayor profundidad la dirección de esta relación.
+La aplicación de diferentes límites de winsorización también mantiene la asociación negativa, aunque los coeficientes varían entre -0,2891 y -0,1537. De manera similar, al excluir las observaciones potencialmente influyentes identificadas mediante la distancia de Cook, el coeficiente disminuye en magnitud hasta -0,2383. Estos resultados respaldan la estabilidad del signo, pero no la estabilidad de la magnitud de la asociación.
+
+Por otra parte, las estimaciones alternativas relacionadas con la inclusión del sector U, la exclusión de empresas sin código sectorial y la modificación de la tolerancia contable muestran cambios mínimos en el coeficiente del endeudamiento. Esto indica que los resultados son poco sensibles a estos criterios específicos de selección de la muestra.
+
+Una limitación importante corresponde al denominador común del endeudamiento y del ROA, debido a que ambos indicadores utilizan el activo total. En el modelo alternativo en niveles monetarios, el coeficiente del pasivo total conserva su signo negativo, pero no resulta estadísticamente significativo al nivel del 5 %. Aunque esta especificación analiza una relación diferente, sus resultados muestran que no puede descartarse la influencia de la construcción de los indicadores sobre la asociación encontrada.
+
+Finalmente, la investigación utiliza información correspondiente a un solo año, por lo que no permite establecer relaciones causales. También es posible que las empresas con baja rentabilidad recurran a mayores niveles de financiamiento externo. En consecuencia, futuras investigaciones podrían incorporar información de varios períodos, indicadores financieros alternativos y métodos que permitan examinar con mayor profundidad la dirección de esta relación.
 
 # Conclusiones
 
-La presente investigación permitió analizar la relación entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024, utilizando información financiera de 145.034 empresas. Los resultados muestran que existe una asociación negativa y estadísticamente significativa entre el nivel de endeudamiento y la rentabilidad sobre activos (ROA).
+La presente investigación permitió analizar la relación entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024. La muestra depurada estuvo conformada por 145.034 empresas, de las cuales 145.033 fueron utilizadas en el modelo econométrico principal.
 
-El modelo econométrico que incorpora controles por tamaño empresarial y sector económico presentó un coeficiente de -0,2891 para el endeudamiento. Esto indica que, manteniendo constantes las variables consideradas, las empresas con mayores niveles de endeudamiento tienden a registrar una menor rentabilidad. Sin embargo, esta relación debe interpretarse como una asociación estadística y no como un efecto causal.
+El modelo que incorpora controles por tamaño empresarial y actividad económica presentó un coeficiente de -0,2891 para el endeudamiento. Este resultado evidencia una asociación negativa y estadísticamente significativa entre el endeudamiento y la rentabilidad sobre activos, sin que ello implique una relación causal.
 
-El análisis empresarial permitió identificar diferencias importantes entre los niveles de endeudamiento. Las empresas con endeudamiento positivo de hasta el 50 % registraron una rentabilidad media de 10,25 %, mientras que aquellas cuyo endeudamiento superó el 100 % presentaron una rentabilidad media de -105,70 %. Estos resultados evidencian que los grupos con mayores obligaciones respecto a sus activos muestran resultados financieros más desfavorables en promedio.
+El diagnóstico empresarial permitió identificar diferencias en la rentabilidad según los niveles de endeudamiento. Las empresas con endeudamiento positivo de hasta el 50 % presentaron una rentabilidad media winsorizada de 10,25 %, mientras que aquellas con endeudamiento superior al 100 % registraron una rentabilidad media de -105,70 %. Estas diferencias reflejan condiciones financieras desfavorables en el grupo con mayores obligaciones respecto a sus activos.
 
-Las pruebas de robustez confirmaron que la relación negativa se mantiene bajo las tres especificaciones analizadas. No obstante, las diferencias en la magnitud de los coeficientes muestran que los resultados son sensibles al tratamiento de los valores extremos y a la composición de la muestra. Por ello, es importante considerar estas características al interpretar las estimaciones.
+Las pruebas de sensibilidad muestran que la asociación negativa se mantiene bajo diferentes límites de winsorización, al excluir observaciones potencialmente influyentes y al modificar los criterios de selección de la muestra. Sin embargo, la magnitud del coeficiente presenta variaciones importantes ante el tratamiento de los valores extremos.
 
-En conjunto, los hallazgos permiten comprender mejor la relación entre la estructura de financiamiento y la rentabilidad empresarial en Ecuador. La investigación también presenta limitaciones, principalmente porque utiliza información de un solo año y no permite identificar relaciones causales. Para futuras investigaciones sería conveniente incorporar datos de varios períodos y analizar las diferencias entre sectores y tamaños empresariales con mayor profundidad.
+El análisis del denominador común constituye una limitación relevante, debido a que el modelo alternativo en niveles monetarios presenta un coeficiente negativo del pasivo total que no es estadísticamente significativo al 5 %. Por ello, los resultados del modelo principal deben interpretarse con cautela.
+
+En conjunto, los hallazgos contribuyen a comprender la relación entre el endeudamiento y la rentabilidad empresarial en Ecuador durante el período analizado. Para futuras investigaciones se recomienda incorporar información de varios años, utilizar indicadores alternativos y aplicar métodos que permitan evaluar posibles relaciones causales entre las decisiones de financiamiento y los resultados empresariales.
 
 
 ```{=html}
@@ -254,14 +607,4 @@ a[role='doc-biblioref'], a[role='doc-biblioref']:visited {
 
 
 
-## Análisis de varianza (ANOVA)
 
-La tabla presenta el análisis de varianza del modelo de rentabilidad empresarial, considerando el endeudamiento, el tamaño y el sector económico.
-
-```{r}
-#| echo: false
-#| warning: false
-knitr::kable(read.csv('../08_tablas/tabla_anova.csv', check.names = FALSE), digits = 3)
-```
-
-Los resultados muestran que el endeudamiento, el tamaño y el sector económico presentan significancia estadística (p < 0,001). Esta tabla corresponde a un análisis secuencial de varianza y no demuestra causalidad.

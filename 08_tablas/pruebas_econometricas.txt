@@ -1,0 +1,15 @@
+
+	studentized Breusch-Pagan test
+
+data:  modelo2_rep
+BP = 31457, df = 22, p-value < 2.2e-16
+
+Wald test
+
+Model 1: roa_w ~ endeudamiento_w + tamano
+Model 2: roa_w ~ endeudamiento_w + tamano + sector
+  Res.Df Df      F    Pr(>F)    
+1 145030                        
+2 145010 20 9.1499 < 2.2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

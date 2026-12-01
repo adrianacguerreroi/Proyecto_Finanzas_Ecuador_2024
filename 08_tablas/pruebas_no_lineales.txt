@@ -1,0 +1,24 @@
+
+  Menor Mediano   Mayor 
+  48345   48344   48344 
+          0%    33.33333%    66.66667%         100% 
+1.000000e-02 2.986380e+03 9.580012e+04 2.694147e+09 
+
+	Kruskal-Wallis rank sum test
+
+data:  roa_w by grupo
+Kruskal-Wallis chi-squared = 11762, df = 2, p-value < 2.2e-16
+
+
+	Pairwise comparisons using Wilcoxon rank sum test with continuity correction 
+
+data:  datos_nl$roa_w and datos_nl$grupo 
+
+        Menor  Mediano
+Mediano <2e-16 -      
+Mayor   <2e-16 <2e-16 
+
+P value adjustment method: holm 
+[1]    0.000 1399.784
+endeudamiento_w 
+       2062.088 

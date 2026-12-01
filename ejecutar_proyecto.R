@@ -10,3 +10,5 @@ capture.output(sessionInfo(),
   file = "08_tablas/entorno_R.txt")
 
 message("Proceso de reproduccion finalizado")
+
+source("scripts/10_analisis_no_lineal.R")

@@ -1,5 +1,5 @@
 ---
-title: "Endeudamiento y rentabilidad de las empresas ecuatorianas en 2024"
+title: "Brechas de rentabilidad empresarial en Ecuador: un análisis no lineal del endeudamiento"
 author: "José Ordóñez, Lisbeth Jiménez, Adriana Guerrero"
 format:
   html:
@@ -47,9 +47,9 @@ win <- read.csv('../08_tablas/auditoria_winsorizacion.csv')
 
 # Resumen {.unnumbered}
 
-Esta investigación analiza la relación entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024. Se utiliza información financiera de la Superintendencia de Compañías, Valores y Seguros del Ecuador, con una muestra descriptiva de `r fmt(desc$Observaciones[1])` empresas y una muestra econométrica principal de `r fmt(mod$Observaciones[2])`. La metodología comprende un análisis financiero, sectorial y empresarial, complementado con modelos de mínimos cuadrados ordinarios y errores estándar robustos HC1. El modelo principal incorpora controles por tamaño empresarial y actividad económica, utilizando indicadores winsorizados en los percentiles 1 y 99. Los resultados muestran una asociación negativa y estadísticamente significativa entre el endeudamiento y la rentabilidad sobre activos, con un coeficiente de `r fmt(rob$Coeficiente[1],4)`. Las pruebas de sensibilidad mantienen el signo negativo en las especificaciones basadas en ratios, aunque su magnitud varía según el tratamiento de valores extremos y la composición de la muestra. El modelo alternativo en niveles monetarios presenta un coeficiente negativo del pasivo total que no resulta significativo al 5 %. Los hallazgos deben interpretarse considerando la presencia de un denominador común y las limitaciones de utilizar información de un solo período, sin establecer relaciones causales.
+La presente investigación analiza las brechas de rentabilidad empresarial en Ecuador mediante un enfoque no lineal del endeudamiento. Se utiliza información financiera de la Superintendencia de Compañías, Valores y Seguros correspondiente a 2024, con una muestra econométrica de 145.033 empresas. La investigación presenta un enfoque cuantitativo, no experimental y de corte transversal. Se aplican modelos de mínimos cuadrados ordinarios, especificaciones cuadráticas, interacciones por tamaño empresarial y pruebas no paramétricas. Los resultados muestran que la rentabilidad mediana asciende a 0,00 %, 0,28 % y 1,13 % en los grupos de menor, mediano y mayor tamaño relativo, respectivamente. Las diferencias entre las distribuciones son estadísticamente significativas. El modelo cuadrático evidencia una relación negativa y no lineal entre el endeudamiento y la rentabilidad dentro del rango observado. Las interacciones por tamaño empresarial muestran diferencias significativas en esta relación. Se concluye que el análisis agregado resulta insuficiente para comprender la heterogeneidad financiera empresarial. Los resultados constituyen evidencia asociativa y no permiten establecer causalidad.
 
-**Palabras clave:** endeudamiento empresarial, rentabilidad financiera, estructura de capital, rentabilidad sobre activos (ROA), análisis econométrico.
+**Palabras clave:** endeudamiento, rentabilidad, heterogeneidad, tamaño empresarial, Ecuador.
 
 # Introducción
 
@@ -62,6 +62,9 @@ En Ecuador, las empresas pertenecen a distintos sectores económicos y presentan
 En este contexto, la presente investigación plantea la siguiente pregunta: ¿qué relación existe entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024? Para responderla, se utilizan los estados financieros de `r fmt(desc$Observaciones[1])` empresas registrados por la Superintendencia de Compañías, Valores y Seguros del Ecuador. Se desarrolla un análisis descriptivo, sectorial y empresarial, complementado con estimaciones econométricas de mínimos cuadrados ordinarios.
 
 El estudio busca aportar evidencia sobre la asociación entre el endeudamiento y la rentabilidad empresarial, considerando las diferencias de tamaño y actividad económica. Asimismo, permite identificar comportamientos financieros que pueden resultar relevantes para comprender la situación de las empresas ecuatorianas durante 2024, sin atribuir una relación causal a los resultados obtenidos.
+
+
+Desde esta perspectiva, la investigación amplía el análisis tradicional mediante la identificación de brechas de rentabilidad entre grupos empresariales y la evaluación de comportamientos no lineales del endeudamiento. Este enfoque permite examinar diferencias que podrían quedar ocultas en una estimación promedio.
 
 # Revisión de literatura
 
@@ -112,25 +115,34 @@ En conjunto, estas investigaciones muestran que la relación entre endeudamiento
 
 ## Vacío de investigación y contribución
 
-Los antecedentes revisados muestran diferencias en los resultados según el país, el sector económico, la composición de la deuda y los indicadores utilizados. En Ecuador, parte de la evidencia examinada se concentra en determinados tamaños empresariales o actividades económicas.
+La literatura revisada evidencia que la relación entre el endeudamiento y la rentabilidad empresarial ha sido abordada mediante diferentes metodologías. Sin embargo, resulta pertinente profundizar en la heterogeneidad de esta relación y en sus posibles comportamientos no lineales, considerando las diferencias de tamaño empresarial.
 
-En este contexto, la presente investigación amplía el análisis mediante una muestra de empresas pertenecientes a diferentes actividades económicas durante 2024, incorporando controles por tamaño empresarial y sector.
+La contribución del estudio consiste en combinar modelos lineales, especificaciones cuadráticas, interacciones por tamaño empresarial y pruebas no paramétricas, utilizando información financiera de empresas ecuatorianas correspondiente a 2024.
 
-La contribución metodológica consiste en evaluar la sensibilidad de las estimaciones frente a distintos límites de winsorización, observaciones influyentes, criterios de exclusión y la utilización de un denominador común en los indicadores financieros. Además, se documenta el procedimiento de construcción de la muestra mediante scripts reproducibles en R.
+La pregunta de investigación es: ¿Cómo se relaciona el endeudamiento con la rentabilidad empresarial y qué diferencias presenta esta relación según el tamaño de las empresas ecuatorianas?
 
 # Objetivos
 
 ## Objetivo general
 
-Analizar la relación entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024, mediante indicadores financieros y modelos econométricos, considerando las diferencias de tamaño empresarial y actividad económica.
+Analizar las brechas de rentabilidad empresarial en Ecuador mediante un enfoque no lineal del endeudamiento, considerando las diferencias según el tamaño empresarial.
 
 ## Objetivos específicos
 
-1. Describir los niveles de endeudamiento y rentabilidad de las empresas ecuatorianas durante 2024, considerando las diferencias sectoriales y los niveles de endeudamiento.
-2. Estimar la relación entre el endeudamiento y la rentabilidad sobre activos mediante modelos de mínimos cuadrados ordinarios, incorporando controles por tamaño empresarial y actividad económica.
-3. Evaluar la sensibilidad de los resultados econométricos frente al tratamiento de valores extremos, los criterios de selección de la muestra y la construcción de los indicadores financieros.
+- Caracterizar el endeudamiento y la rentabilidad de las empresas ecuatorianas.
+- Identificar las diferencias de rentabilidad entre grupos de tamaño empresarial.
+- Evaluar la relación no lineal entre el endeudamiento y la rentabilidad mediante modelos econométricos.
+- Examinar la heterogeneidad de esta relación según el tamaño empresarial.
 
 # Datos y metodología
+
+## Diseño de investigación
+
+La investigación presenta un enfoque cuantitativo, no experimental y de corte transversal, debido a que analiza información financiera de diferentes empresas ecuatorianas en un único período, correspondiente al año 2024. La muestra utilizada en las estimaciones principales comprende 145.033 empresas. El alcance es asociativo y no permite establecer relaciones causales.
+
+La variable dependiente es la rentabilidad empresarial, medida mediante el ROA. La variable independiente principal es el endeudamiento, medido como la relación entre pasivos totales y activos totales. Se incorporan el tamaño empresarial y el sector económico como variables de control.
+
+Para el análisis comparativo se establecen tres grupos mediante terciles de activos totales. Estos representan tamaños relativos dentro de la muestra y no corresponden a la clasificación empresarial oficial.
 
 ## Procedencia y acceso a los datos
 
@@ -234,6 +246,17 @@ $$
 En esta ecuación, ROA representa la rentabilidad sobre activos; END corresponde al porcentaje de endeudamiento; TAM representa el tamaño empresarial, medido mediante el logaritmo natural de los activos totales; y SECTOR recoge las diferencias entre actividades económicas mediante variables indicadoras.
 
 Para reducir la influencia de valores extremos se utilizaron versiones winsorizadas del ROA y del endeudamiento, con límites próximos a los percentiles 1 y 99. Además, se calcularon errores estándar robustos para evaluar la significancia estadística de los coeficientes. Los resultados se interpretan como asociaciones estadísticas y no como efectos causales.
+
+
+## Especificación no lineal y heterogeneidad empresarial
+
+Para evaluar la no linealidad se incorpora el término cuadrático del endeudamiento al modelo original:
+
+$$ROA_i=\beta_0+\beta_1 END_i+\beta_2 END_i^2+\beta_3 TAM_i+\sum_j\delta_j D_{ij}+\varepsilon_i$$
+
+Adicionalmente, se estiman interacciones entre los términos lineal y cuadrático del endeudamiento y los grupos de tamaño empresarial. Las estimaciones utilizan errores estándar robustos HC1.
+
+Las diferencias entre las distribuciones de rentabilidad se evalúan mediante la prueba de Kruskal-Wallis y comparaciones de Wilcoxon con ajuste de Holm.
 
 ## Tratamiento de valores extremos
 
@@ -601,6 +624,51 @@ Los resultados muestran que el coeficiente del endeudamiento permanece práctica
 
 Estas pruebas respaldan la estabilidad de los resultados frente a las decisiones de selección de la muestra, aunque no eliminan las demás limitaciones metodológicas de la investigación.
 
+
+## Brechas de rentabilidad según tamaño empresarial
+
+Los grupos se construyeron mediante terciles de activos totales, con puntos de corte aproximados de USD 2.986,38 y USD 95.800,12.
+
+```{r}
+#| echo: false
+#| label: tbl-brechas
+#| tbl-cap: 'Medianas de rentabilidad y endeudamiento por tamaño relativo'
+tabla_b <- read.csv("../08_tablas/brechas_rentabilidad.csv")
+knitr::kable(tabla_b, digits=2, col.names=c("Grupo","ROA (%)","Endeudamiento (%)"))
+```
+
+Las empresas de menor tamaño relativo presentan una rentabilidad mediana de 0,00 %, frente al 0,28 % del grupo intermedio y al 1,13 % del grupo de mayor tamaño. La brecha entre los grupos extremos alcanza 1,13 puntos porcentuales.
+
+La prueba de Kruskal-Wallis presenta un estadístico de 11.762 y un valor p inferior a 0,001. Las comparaciones de Wilcoxon también identifican diferencias significativas entre todos los pares de grupos.
+
+## Resultados del modelo no lineal
+
+```{r}
+#| echo: false
+#| label: tbl-no-lineal
+#| tbl-cap: 'Estimación del modelo cuadrático con errores robustos HC1'
+tnl <- read.csv("../08_tablas/modelo_no_lineal.csv")
+knitr::kable(tnl[1:4,], digits=6)
+```
+
+El coeficiente lineal del endeudamiento es negativo (-0,405885), mientras que el término cuadrático es positivo (0,00009842). Ambos son estadísticamente significativos.
+
+El punto de giro estimado corresponde a un endeudamiento de 2.062,09 %, superior al máximo de 1.399,78 % de la variable winsorizada. Por tanto, la relación estimada es decreciente dentro del rango observado, aunque su pendiente varía. No se identifica un punto de giro dentro de la muestra.
+
+## Heterogeneidad de la relación por tamaño empresarial
+
+```{r}
+#| echo: false
+#| label: tbl-heterogeneidad
+#| tbl-cap: 'Coeficientes e interacciones por tamaño empresarial'
+th <- read.csv("../08_tablas/modelo_heterogeneidad.csv")
+knitr::kable(th[grep("endeudamiento|grupo",th[[1]]),],digits=6)
+```
+
+Las interacciones entre el endeudamiento y los grupos de tamaño empresarial son estadísticamente significativas. Estos resultados evidencian que la relación estimada entre endeudamiento y rentabilidad no es homogénea entre los grupos analizados.
+
+Los resultados representan asociaciones estadísticas y no efectos causales. La interpretación debe considerar el denominador común de los indicadores y la sensibilidad a los valores extremos.
+
 # Discusión
 
 Los resultados de esta investigación muestran una asociación negativa entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024. En el modelo econométrico principal, que incorpora controles por tamaño empresarial y actividad económica, el coeficiente del endeudamiento fue de `r fmt(rob$Coeficiente[1],4)`. Esto significa que un incremento de un punto porcentual en el indicador de endeudamiento winsorizado se asocia con una disminución aproximada de 0,2891 puntos porcentuales en el ROA winsorizado, manteniendo constantes las variables de control.
@@ -622,6 +690,11 @@ Por otra parte, las estimaciones alternativas relacionadas con la inclusión del
 Una limitación importante corresponde al denominador común del endeudamiento y del ROA, debido a que ambos indicadores utilizan el activo total. En el modelo alternativo en niveles monetarios, el coeficiente del pasivo total conserva su signo negativo, pero no resulta estadísticamente significativo al nivel del 5 %. Aunque esta especificación analiza una relación diferente, sus resultados muestran que no puede descartarse la influencia de la construcción de los indicadores sobre la asociación encontrada.
 
 Finalmente, la investigación utiliza información correspondiente a un solo año, por lo que no permite establecer relaciones causales. También es posible que las empresas con baja rentabilidad recurran a mayores niveles de financiamiento externo. En consecuencia, futuras investigaciones podrían incorporar información de varios períodos, indicadores financieros alternativos y métodos que permitan examinar con mayor profundidad la dirección de esta relación.
+
+
+Los resultados adicionales muestran que la relación entre endeudamiento y rentabilidad presenta diferencias según el tamaño empresarial. La significancia del término cuadrático indica que la pendiente de esta relación no permanece constante. Sin embargo, el punto de giro estimado se encuentra fuera del rango observado, por lo que no existe evidencia suficiente para identificar un nivel óptimo de endeudamiento.
+
+La comparación entre grupos permite reconocer brechas descriptivas de rentabilidad que no se observan directamente en el modelo agregado. Esta evidencia complementa los antecedentes revisados y resalta la importancia de considerar la heterogeneidad empresarial en el análisis financiero.
 
 # Conclusiones
 
@@ -650,3 +723,7 @@ a[role='doc-biblioref'], a[role='doc-biblioref']:visited {
 
 
 
+
+En relación con las brechas de rentabilidad, las empresas de mayor tamaño relativo presentan una rentabilidad mediana superior en 1,13 puntos porcentuales respecto al grupo de menor tamaño. Las pruebas no paramétricas evidencian diferencias significativas entre las distribuciones de los tres grupos.
+
+La incorporación de especificaciones cuadráticas e interacciones permite concluir que la relación estimada entre endeudamiento y rentabilidad es no lineal y heterogénea según el tamaño empresarial. Estos resultados amplían el análisis financiero tradicional, aunque deben interpretarse considerando las limitaciones del diseño transversal, los valores extremos y el denominador común de los indicadores.

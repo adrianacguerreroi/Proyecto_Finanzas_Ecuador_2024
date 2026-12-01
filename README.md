@@ -1,4 +1,4 @@
-# Endeudamiento y rentabilidad de las empresas ecuatorianas en 2024
+# Brechas de rentabilidad empresarial en Ecuador: un análisis no lineal del endeudamiento
 
 ## Autores
 José Ordóñez, Lisbeth Jiménez y Adriana Guerrero.

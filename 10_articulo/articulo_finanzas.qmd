@@ -59,7 +59,7 @@ La relación entre endeudamiento y rentabilidad ha sido estudiada desde diferent
 
 En Ecuador, las empresas pertenecen a distintos sectores económicos y presentan diferencias en sus activos, obligaciones y resultados financieros. Estas características hacen relevante estudiar si las empresas con mayores niveles de endeudamiento también presentan diferencias en su capacidad para generar rentabilidad. El análisis de los estados financieros permite examinar esta relación mediante indicadores que reflejan la estructura de financiamiento y el rendimiento obtenido sobre los activos.
 
-En este contexto, la presente investigación plantea la siguiente pregunta: ¿qué relación existe entre el endeudamiento y la rentabilidad de las empresas ecuatorianas durante 2024? Para responderla, se utilizan los estados financieros de `r fmt(desc$Observaciones[1])` empresas registrados por la Superintendencia de Compañías, Valores y Seguros del Ecuador. Se desarrolla un análisis descriptivo, sectorial y empresarial, complementado con estimaciones econométricas de mínimos cuadrados ordinarios.
+En este contexto, se plantea la siguiente pregunta: ¿Cómo se relaciona el endeudamiento con la rentabilidad empresarial y qué diferencias presenta esta relación según el tamaño de las empresas ecuatorianas? Para responderla, se utiliza información financiera de 2024, mediante modelos lineales y no lineales, considerando una muestra econométrica de 145.033 empresas.
 
 El estudio busca aportar evidencia sobre la asociación entre el endeudamiento y la rentabilidad empresarial, considerando las diferencias de tamaño y actividad económica. Asimismo, permite identificar comportamientos financieros que pueden resultar relevantes para comprender la situación de las empresas ecuatorianas durante 2024, sin atribuir una relación causal a los resultados obtenidos.
 
@@ -115,9 +115,11 @@ En conjunto, estas investigaciones muestran que la relación entre endeudamiento
 
 ## Vacío de investigación y contribución
 
-La literatura revisada evidencia que la relación entre el endeudamiento y la rentabilidad empresarial ha sido abordada mediante diferentes metodologías. Sin embargo, resulta pertinente profundizar en la heterogeneidad de esta relación y en sus posibles comportamientos no lineales, considerando las diferencias de tamaño empresarial.
+Los antecedentes revisados muestran que el endeudamiento y la rentabilidad empresarial han sido estudiados desde diferentes perspectivas. En Ecuador, @zambrano_rentabilidad_2021 centra su análisis en las microempresas, mientras que @larrea_estructura_2026 aborda el sector manufacturero. Estos estudios permiten comprender la relación financiera en poblaciones empresariales específicas.
 
-La contribución del estudio consiste en combinar modelos lineales, especificaciones cuadráticas, interacciones por tamaño empresarial y pruebas no paramétricas, utilizando información financiera de empresas ecuatorianas correspondiente a 2024.
+A partir de estos antecedentes, se identifica la necesidad de ampliar la evidencia sobre las brechas de rentabilidad entre empresas de diferente tamaño y examinar si la relación con el endeudamiento presenta comportamientos no lineales dentro de un contexto multisectorial.
+
+El aporte de esta investigación consiste en integrar la comparación de grupos empresariales, las pruebas no paramétricas y los modelos cuadráticos con interacciones por tamaño, utilizando una muestra econométrica de 145.033 empresas ecuatorianas. Esta combinación permite explorar diferencias que pueden permanecer ocultas en los modelos agregados.
 
 La pregunta de investigación es: ¿Cómo se relaciona el endeudamiento con la rentabilidad empresarial y qué diferencias presenta esta relación según el tamaño de las empresas ecuatorianas?
 

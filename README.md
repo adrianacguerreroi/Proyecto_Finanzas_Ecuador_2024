@@ -1,4 +1,4 @@
-# Endeudamiento y rentabilidad empresarial en Ecuador: evidencia empírica para el año 2024
+# Endeudamiento y rentabilidad de las empresas ecuatorianas en 2024
 
 ## Autores
 José Ordóñez, Lisbeth Jiménez y Adriana Guerrero.

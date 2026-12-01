@@ -1,5 +1,5 @@
 ---
-title: "Endeudamiento y rentabilidad empresarial en Ecuador: evidencia empírica para el año 2024"
+title: "Endeudamiento y rentabilidad de las empresas ecuatorianas en 2024"
 author: "José Ordóñez, Lisbeth Jiménez, Adriana Guerrero"
 format:
   html:

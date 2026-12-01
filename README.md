@@ -28,7 +28,14 @@ Investigación académica en desarrollo.
 Superintendencia de Compañías, Valores y Seguros del Ecuador (SCVS).
 Estados financieros correspondientes al ejercicio fiscal 2024.
 
-Portal institucional:
+Página oficial de consulta: https://appscvsgen.supercias.gob.ec/consultaCompanias/societario/estadosFinancierosPorRamo.jsf
+
+Enlace directo de descarga:
+https://mercadodevalores.supercias.gob.ec/reportes/zip/estadosFinancieros_2024.zip
+
+Archivo original: estadosFinancieros_2024.zip.
+
+Tamaño del archivo original: 32.908.604 bytes.
 https://appscvsmovil.supercias.gob.ec/PortalInformacion/sector_societario.html
 
 Archivos originales requeridos:
@@ -36,7 +43,7 @@ Archivos originales requeridos:
 - balances_2024_1.txt
 - catalogo_2024_1.txt
 
-Fecha de modificación de los archivos locales: 6 de noviembre de 2026.
+Fecha de descarga estimada: 6 de noviembre de 2026, según los metadatos del archivo original en Windows. Fecha de creación local: 14:48:55. Última modificación: 14:49:11. La URL original fue recuperada mediante Zone.Identifier.
 Fecha exacta de descarga y ruta específica: pendientes de confirmación.
 
 Los archivos originales deben colocarse en la carpeta 01_datos_financieros.

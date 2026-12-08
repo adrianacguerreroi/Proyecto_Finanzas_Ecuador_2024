@@ -1,0 +1,275 @@
+---
+lang: es
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: fade
+    embed-resources: true
+    width: 1280
+    height: 720
+    center: false
+    css: final.css
+---
+
+## {.portada}
+
+::: {.universidad}
+UNIVERSIDAD NACIONAL DE LOJA
+
+CARRERA DE ECONOMÍA
+:::
+
+::: {.titulo-principal}
+Brechas de rentabilidad empresarial en Ecuador: un análisis no lineal del endeudamiento
+:::
+
+::: {.autores}
+Adriana Guerrero
+
+Lisbeth Jiménez
+:::
+
+## Planteamiento de la investigación
+
+La relación entre el endeudamiento y la rentabilidad de las empresas ecuatorianas.
+
+:::: {.columns}
+::: {.column width="50%"}
+
+::: {.tarjeta}
+**Variable dependiente (Y)**
+
+**Rentabilidad (ROA)**
+
+<div class="formula">ROA = <span class="fraccion"><span class="numerador">Utilidad neta</span><span class="denominador">Activos</span></span> × 100</div>
+
+Comparar la capacidad de las empresas para generar ganancias o pérdidas respecto a sus activos.
+:::
+
+:::
+::: {.column width="50%"}
+
+::: {.tarjeta}
+**Variable independiente (X)**
+
+**Endeudamiento (END)**
+
+<div class="formula">END = <span class="fraccion"><span class="numerador">Pasivos</span><span class="denominador">Activos</span></span> × 100</div>
+
+Permite identificar el nivel de financiamiento mediante obligaciones y analizar su relación con el desempeño empresarial.
+:::
+
+:::
+::::
+
+::: {.recuadro}
+**Variables de control**
+
+- Tamaño empresarial: logaritmo de los activos, considerando las diferencias de recursos.
+- Sector económico: permite considerar las particularidades de cada actividad económica.
+:::
+
+::: {.clave}
+Identificar si distintos niveles de endeudamiento se asocian con mejores o peores resultados financieros y si esta relación cambia según el tamaño empresarial.
+:::
+
+## Fundamentación teórica y GAP
+
+:::: {.columns}
+::: {.column width="60%"}
+
+**Fundamentación teórica**
+
+- **Modigliani y Miller (1958):** en mercados perfectos, la estructura de financiamiento no modifica el valor empresarial.
+- **Trade-off (Myers, 1984):** equilibrio entre los beneficios y costos del endeudamiento.
+- **Pecking Order (Myers y Majluf, 1984):** preferencia por recursos propios, deuda y finalmente nuevas aportaciones de capital.
+
+**Antecedentes**
+
+En Ecuador existen investigaciones sobre microempresas, manufactureras y PYMES bursátiles. Internacionalmente se han estudiado relaciones no lineales y diferencias por tamaño empresarial.
+
+:::
+::: {.column width="40%"}
+
+![](esquema_final.png){width=100%}
+
+::: {.tarjeta}
+**Lineal:** pendiente constante.
+
+**No lineal:** la pendiente cambia según el nivel de endeudamiento.
+
+**Heterogeneidad:** diferencias de comportamiento entre grupos empresariales.
+:::
+
+:::
+::::
+
+::: {.clave}
+**Brecha de investigación (GAP):** necesidad de ampliar la evidencia sobre la relación no lineal entre endeudamiento y rentabilidad en Ecuador, considerando simultáneamente el tamaño empresarial y la diversidad sectorial.
+:::
+
+## Objetivo específico 1
+
+::: {.objetivo}
+Caracterizar el endeudamiento y la rentabilidad de las empresas ecuatorianas.
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+
+**Base de información**
+
+Superintendencia de Compañías, Valores y Seguros.
+
+**Periodo:** 2024.
+
+**Corte transversal:** permite comparar empresas durante un mismo año.
+
+:::
+::: {.column width="50%"}
+
+::: {.tarjeta}
+Registros iniciales
+
+::: {.numero}
+148.090
+:::
+
+Empresas para el análisis descriptivo
+
+::: {.numero}
+145.034
+:::
+:::
+
+:::
+::::
+
+**Finalidad del objetivo**
+
+Conocer la situación financiera empresarial, identificar diferencias entre actividades económicas y reconocer patrones de rentabilidad según los niveles de endeudamiento.
+
+::: {.proceso}
+**Procesamiento en R:** depuración de registros, construcción de indicadores, winsorización, estadísticas descriptivas y comparación empresarial.
+:::
+
+## Caracterización de la media y la mediana
+
+:::: {.columns}
+::: {.column width="50%"}
+
+::: {.tarjeta}
+**Endeudamiento**
+
+Media
+
+::: {.numero}
+68,85 %
+:::
+
+Mediana: **31,89 %**
+
+La diferencia refleja la presencia de empresas con niveles elevados de obligaciones.
+:::
+
+:::
+::: {.column width="50%"}
+
+::: {.tarjeta}
+**Rentabilidad (ROA)**
+
+Media
+
+::: {.numero}
+−9,35 %
+:::
+
+Mediana: **0,00 %**
+
+Las pérdidas de algunas empresas influyen considerablemente en el promedio general.
+:::
+
+:::
+::::
+
+::: {.clave}
+**Hallazgo:** los promedios no representan necesariamente el comportamiento de una empresa típica. Por ello, complementamos la caracterización con la mediana.
+:::
+
+::: {.proceso}
+**Tratamiento estadístico**
+
+- Media: promedio de los valores.
+- Mediana: valor central de la distribución.
+- Winsorización: limita valores extremos en los percentiles 1 y 99 sin eliminar observaciones.
+:::
+
+## Diferencias financieras entre sectores económicos
+
+::: {.proceso}
+Agrupamos las empresas por actividad económica y calculamos el endeudamiento y la rentabilidad promedio de cada sector.
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+
+**Endeudamiento promedio**
+
+![](../07_graficos/reproducidos/grafico2_endeudamiento_sectorial.png){width=100%}
+
+:::
+::: {.column width="50%"}
+
+**Rentabilidad promedio**
+
+![](../07_graficos/reproducidos/grafico3_roa_sectorial.png){width=100%}
+
+:::
+::::
+
+| Actividad económica | Endeudamiento | ROA |
+|:--------------------|--------------:|----:|
+| Alojamiento y servicios de comida | 99,07 % | −20,63 % |
+| Actividades financieras y seguros | 49,36 % | −2,02 % |
+
+::: {.clave}
+**Hallazgo:** las diferencias financieras entre actividades económicas justifican incorporar el sector como variable de control, evitando tratar a todas las empresas como si fueran iguales.
+:::
+
+## ¿Más endeudamiento significa menor rentabilidad?
+
+::: {.respuesta}
+No necesariamente. El grupo con endeudamiento moderado presenta el mayor ROA mediano.
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+
+![](rentabilidad_final.png){width=100%}
+
+::: {.proceso}
+Empresas distribuidas en cuatro grupos según su nivel de endeudamiento, considerando el ROA mediano de cada grupo.
+:::
+
+:::
+::: {.column width="42%"}
+
+::: {.tarjeta}
+**Hallazgos principales**
+
+- La ausencia de deuda no garantiza mayor rentabilidad.
+- El endeudamiento positivo de hasta el 50 % presenta el mejor resultado mediano.
+- Cuando los pasivos superan los activos, la rentabilidad mediana es negativa.
+:::
+
+:::
+::::
+
+::: {.clave}
+**Conclusión:** identificamos comportamientos financieros diferentes según el sector y el nivel de endeudamiento. Estos resultados descriptivos motivan evaluar econométricamente la relación no lineal y determinar si cambia según el tamaño empresarial.
+:::
+
+::: {.fuentes}
+Fuentes: SCVS (datos 2024); Modigliani y Miller (1958); Myers (1984); Myers y Majluf (1984); Zambrano Farías et al. (2021); Espinoza et al. (2024); Attia et al. (2023); Khémiri y Noubbigh (2020). Elaboración propia.
+:::

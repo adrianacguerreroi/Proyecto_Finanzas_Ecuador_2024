@@ -1,0 +1,200 @@
+
+.reveal {
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  color: #253447;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h2 {
+  color: #12365b;
+  font-size: 1.4em;
+  border-bottom: 3px solid #b49b65;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.reveal strong {
+  color: #12365b;
+}
+
+.reveal p {
+  margin: 7px 0;
+}
+
+.reveal li {
+  margin-bottom: 5px;
+}
+
+.portada {
+  text-align: center !important;
+}
+
+.portada h2 {
+  display: none;
+}
+
+.universidad {
+  font-size: 0.9em;
+  color: #12365b;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-top: 35px;
+}
+
+.titulo-principal {
+  font-size: 1.95em;
+  color: #12365b;
+  font-weight: bold;
+  line-height: 1.25;
+  margin: 70px 35px 40px;
+  padding-bottom: 35px;
+  border-bottom: 3px solid #b49b65;
+}
+
+.autores {
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+.tarjeta {
+  background: #edf3f8;
+  border-left: 4px solid #12365b;
+  padding: 14px;
+  margin: 5px;
+  border-radius: 6px;
+  font-size: 0.85em;
+}
+
+.recuadro {
+  background: #f3f5f7;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 0.83em;
+  margin-top: 10px;
+}
+
+.clave {
+  border-left: 4px solid #b49b65;
+  background: #f5f6f8;
+  padding: 10px 14px;
+  margin-top: 10px;
+  font-size: 0.85em;
+}
+
+.objetivo {
+  background: #12365b;
+  color: white;
+  padding: 20px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+}
+
+.numero {
+  font-size: 2.15em;
+  font-weight: bold;
+  color: #12365b;
+  line-height: 1.1;
+}
+
+.proceso {
+  background: #f1f5f9;
+  padding: 10px 14px;
+  border-radius: 5px;
+  font-size: 0.76em;
+  margin-top: 8px;
+}
+
+.respuesta {
+  font-size: 0.95em;
+  font-weight: bold;
+  color: #12365b;
+  margin-bottom: 10px;
+}
+
+.reveal img {
+  max-height: 280px;
+  object-fit: contain;
+  margin: 5px 0;
+}
+
+.reveal table {
+  font-size: 0.72em;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.reveal th {
+  background: #12365b;
+  color: white;
+}
+
+.reveal th,
+.reveal td {
+  padding: 6px 10px;
+}
+
+.fuentes {
+  font-size: 0.48em;
+  color: #64748b;
+  margin-top: 10px;
+}
+
+.reveal .footer {
+  display: none !important;
+}
+
+.reveal .slide-number {
+  background: transparent;
+  color: #12365b;
+}
+
+.reveal .progress {
+  color: #12365b;
+}
+
+
+
+.reveal mjx-frac mjx-line {
+  border-top: 2px solid #12365b !important;
+}
+
+.reveal .katex .frac-line {
+  border-bottom: 2px solid #12365b !important;
+}
+
+.formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: "Times New Roman", serif;
+  font-size: 1.25em;
+  color: #12365b;
+  margin: 20px 0;
+}
+
+.fraccion {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.numerador {
+  display: block;
+  border-bottom: 2px solid #12365b !important;
+  padding: 3px 10px;
+}
+
+.denominador {
+  display: block;
+  padding: 3px 10px;
+}
+
+.reveal .footer {
+  display: none !important;
+}
